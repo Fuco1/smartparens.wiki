@@ -1,3 +1,5 @@
+This article describe advices and hooks smartparens use or modify to allow its functionality.
+
 Advices
 ============
 
