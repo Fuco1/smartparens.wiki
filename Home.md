@@ -1,3 +1,10 @@
+1. [What is this package about?](#what-is-this-package-about?)
+2. [Video presentation](#video-presentation)
+3. [Information for new users](#information-for-new-users)
+    1. [Are you casual emacs user?](#are-you-casual-emacs-user?)
+    2. [Are you experienced emacs user?](#are-you-experienced-emacs-user?)
+4. [Are you an elisp developer?](#are-you-an-elisp-developer?)
+
 Welcome to the smartparens wiki! Here, you can find all the up-to-date documentation for spartparens package.
 
 You should read the [[important announcements]] about the latest releases of smartparens if you already are a user. This page includes latest developement and changes that might "break" backward compatibility.
