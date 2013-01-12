@@ -6,6 +6,8 @@
 
 This page contains various tips and tricks on using smartparens. Most of the examples show just one or two functions, but the "trick" is usually as generic as possible. You are therefore advised to read the documentation of all functions.
 
+The key-bindings present here are accoding to my [[configuration|example configuration]], so check it out before you plunge in.
+
 In all the following examples `|` represent the point.
 
 <a name="use-the-infinity-argument" />
@@ -24,7 +26,7 @@ Imagine you have a let binding:
     (stuff)))
 ```
 
-To quickly get to the `(c d)` expression, I just hit `C-u C-M-d C-n` to "nest infinitelly deep (in this case 4) and go to next line". Combining "semantic" navigation with basic forward/backward/nextline/prevline functions is also a good thing to consider :P You don't always need to travel "by expressions".
+To quickly get to the `(c d)` expression, I just hit `C-u C-M-d C-n` to "nest infinitely deep (in this case 4) and go to next line". Combining "semantic" navigation with basic forward/backward/nextline/prevline functions is also a good thing to consider :P You don't always need to travel "by expressions".
 
 Or, you realize that after you wrote the "then" form you want to swap the "branches" (which sometimes happen if the condition is negated).
 
