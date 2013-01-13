@@ -17,6 +17,8 @@ Both `sp-turn-on/off-delete-selection-mode` functions are now **removed**. Varia
 
 Therefore, please remove all the calls to these functions from your configuration and replace them with either `(setq delete-selection-mode t)` or `(setq cua-delete-selection t)` (cua sets this to `t` by default).
 
+To learn more about how this is achieved internally, you can read the article [[Hooks-and-advices-smartparens-modify]].
+
 <a name="auto-complete" />
 # auto-complete
 
