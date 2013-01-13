@@ -2,7 +2,8 @@
 2. [Use the self argument](#use-the-self-argument)
 3. [Use sp-select-next-thing with wrapping](#use-sp-select-next-thing-with-wrapping)
 4. [Use the splicing functions](#use-the-splicing-functions)
-5. [Miscellaneous movement functions](#miscellaneous-movement-functions)
+5. [Use wrapping with tags to create shortcuts for common wrapping operations](#use-wrapping-with-tags-to-create-shortcuts-for-common-wrapping-operations)
+6. [Miscellaneous movement functions](#miscellaneous-movement-functions)
 
 This page contains various tips and tricks on using smartparens. Most of the examples show just one or two functions, but the "trick" is usually as generic as possible. You are therefore advised to read the documentation of all functions.
 
@@ -102,6 +103,29 @@ Often, I have a form where I sum things, only to realize I don't want to add any
 ;; after calling sp-splice-sexp-killing-backward
   (this should execute always)
   (FOREVER)
+```
+
+<a name="use-wrapping-with-tags-to-create-shortcuts-for-common-wrapping-operations" />
+# Use wrapping with tags to create shortcuts for common wrapping operations
+
+Instead of wrapping with "regular" tags, like html `<span></span>` pairs, you can also simply wrap the region with predefined text for opening and closing part. This is handy to wrap blocks of code in "code highlight" syntax in markdown. Just select the region and hit `s`:
+
+```scheme
+(sp-add-tag-pair "s" "\`\`\`scheme" "\`\`\`" nil 'markdown-mode)
+```
+
+Another use I have for this is inserting "italian quotes" (also used in other languages, called Guillemets) in LaTeX:
+
+```scheme
+(sp-add-tag-pair "i" "\"<" "\">" nil 'latex-mode)
+```
+
+Typing it out is annoying, especially when you are adding them later on or changing the style from other language. Just select the sentence, hit `i` and be done with it! Of course, to do the bulk replacing, you should use `replace-regexp`.
+
+You can even add shortcuts for common tags you insert in html or xml. Instead of typing them out each time, you just hit one key. For example:
+
+```scheme
+(sp-add-tag-pair "b" "<span class=\"bold\">" "</span>" nil 'html-mode)
 ```
 
 <a name="miscellaneous-movement-functions" />
