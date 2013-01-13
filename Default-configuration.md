@@ -2,6 +2,8 @@
 
 This is current default configuration of smartparens. The `M-x customize-group smartparens` settings are not listed here, as they can be easily viewed with the aforementioned command.
 
+Note: the lists in the config are "funny" to better support CVS diffs.
+
 ```scheme
 ;; ban insertion of apostrophe (') in strings, as it is used as
 ;; contraction marker in many natural languages
@@ -26,20 +28,20 @@ This is current default configuration of smartparens. The `M-x customize-group s
            inferior-emacs-lisp-mode
            lisp-interaction-mode
            )
-         ;; disable ' everywhere, it's the quote character!
-         (sp-add-local-ban-insert-pair "'")
-         ;; also disable the pseudo-quote inside code.  We keep it in
-         ;; commends and strings for hyperlinks
-         (sp-add-local-ban-insert-pair-in-code "`"))
+  ;; disable ' everywhere, it's the quote character!
+  (sp-add-local-ban-insert-pair "'")
+  ;; also disable the pseudo-quote inside code.  We keep it in
+  ;; commends and strings for hyperlinks
+  (sp-add-local-ban-insert-pair-in-code "`"))
 
 ;; markdown based modes
 (sp-with '(
            markdown-mode
            rst-mode
            )
-         ;; overload the `' pair with ``, which is used for inline
-         ;; code in markdown
-         (sp-add-local-pair "`" "`"))
+  ;; overload the `' pair with ``, which is used for inline
+  ;; code in markdown
+  (sp-add-local-pair "`" "`"))
 
 ;; LaTeX modes
 (sp-add-pair "$" "$")
@@ -48,7 +50,7 @@ This is current default configuration of smartparens. The `M-x customize-group s
            plain-tex-mode
            latex-mode
            )
-         ;; allow the dollar pair only in LaTeX related modes.  It
-         ;; often marks a variable elsewhere
-         (sp-add-local-allow-insert-pair "$"))
+  ;; allow the dollar pair only in LaTeX related modes.  It
+  ;; often marks a variable elsewhere
+  (sp-add-local-allow-insert-pair "$"))
 ```
