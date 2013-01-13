@@ -127,7 +127,9 @@ The following example function disable auto insertion of ' pair if it is preceed
        ((and (not in-string)
              (memq (preceding-char) '(?r ?u)))
         nil)
-       (t (looking-back "\\sw\\|\\s_"))))))
+       (t (looking-back "\\\\sw\\\\|\\\\s_"))))))
 ```
+
+**Note**: the effect of this example can be achieved with the regular ban-in-string and ban methods (you can ban the pair in text modes you use, and ban it in strings globally). The most common text modes are already disabled [[by default|default configuration]].
 
 You can supply any number of similar functions.
