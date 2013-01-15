@@ -53,11 +53,12 @@ This is the actual working configuration of the author. Before looking at it, ha
 
 ;; you can use the `sp-with' macro. It will automatically add the
 ;; _mode_ to the end of each call. How cool is that!
-(sp-with '(markdown-mode rst-mode)
+(sp-with '(markdown-mode gfm-mode rst-mode)
   ;; this also disables '*' in all other modes
   (sp-add-local-allow-insert-pair "*")
   (sp-add-tag-pair "2" "**" "**" nil)
-  (sp-add-tag-pair "s" "```scheme" "```" nil))
+  (sp-add-tag-pair "s" "```scheme" "```" nil)
+  (sp-add-tag-pair "<"  "<_>" "</_>" 'sp-match-sgml-tags))
 
 ;; Besides the `sp-with' macro, when applying various permissions on
 ;; the same tag, you can also use the `sp-with-tag' macro. It will
