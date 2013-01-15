@@ -1,11 +1,14 @@
 Install smartparens by placing `smartparens.el` in `/path/to/elisp`, a directory of your choice, and adding to your .emacs file:
 
-    (add-to-list 'load-path "/path/to/elisp")
+```scheme
+(add-to-list 'load-path "/path/to/elisp")
+```
 
 Then, the basic setup is as follows:
 
-    (require 'smartparens)
-    (smartparens-global-mode 1)
+```scheme
+(smartparens-global-mode 1)
+```
 
 You can also install this as a package with `M-x package-install smartparens`. This package is available in `melpa` repository.
 
