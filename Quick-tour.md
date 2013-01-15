@@ -51,7 +51,7 @@ To add aditional pairs, change permissions and add your own custom functions, yo
 
 The first basic feature is [[autopairing|auto pairing]] of "pairable" characters like `(` `[` `{` `"` etc. When you type some of those, the closing pair is simply inserted for you and the point is placed in between them. You can [[add new pairs|Pair management]] specific to major modes you use.
 
-Another feature is [[region wrapping|wrapping]]. To wrap a region in a pair, simply select the region and type the *opening* pair and the region will be wrapped from both sides. In html and other modes, you can wrap with html tags like <span>. Simply select a region and type `<`. Smartparens will enter a special mode where you'll enter the name of the tag and possible html arguments (like `class="list"` etc.).
+Another feature is [[region wrapping|wrapping]]. To wrap a region in a pair, simply select the region and type the *opening* pair and the region will be wrapped from both sides. In html and other modes, you can wrap with html tags like `<span>`. Simply select a region and type `<`. Smartparens will enter a special mode where you'll enter the name of the tag and possible html arguments (like `class="list"` etc.).
 
 Lastly, smartparens expand the default navigation facilities of `next-sexp`, `up-list` etc. The complete list of these functions with descriptions can be found in the article about [[working with expressions]]. You should definitely get familiar with these, since they speed up the work in the buffer a lot. These functions are not bound to any keys by default, so you'll need to do that yourself. The proposed defaults are in the aforementioned article.
 
