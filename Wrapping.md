@@ -11,7 +11,7 @@ At any time in the insertion mode you can use `C-g` to cancel the insertion. In 
 
 If `sp-autodelete-wrap` is `t` (by default on) the most recent wrap can be removed if you invoke `delete-backward-char` (usually bound to backspace key) immediately after the wrapping is done.
 
-You can use functions `sp-select-next-thing` and `sp-select-previous-thing` to activate a region around next or previous expression for convenient wrapping. Read [tips and tricks](Tips-and-tricks#use-sp-select-next-thing-with-wrapping) for more suggestions.
+You can use functions `sp-select-next-thing` and `sp-select-previous-thing` to activate a region around next or previous expression for convenient wrapping. Read [tips and tricks](Tips-and-tricks#wiki-use-sp-select-next-thing-with-wrapping) for more suggestions.
 
 <a name="repeated-wrapping" />
 # Repeated wrapping

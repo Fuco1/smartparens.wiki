@@ -111,7 +111,7 @@ Often, I have a form where I sum things, only to realize I don't want to add any
 Instead of wrapping with "regular" tags, like html `<span></span>` pairs, you can also simply wrap the region with predefined text for opening and closing part. This is handy to wrap blocks of code in "code highlight" syntax in markdown. Just select the region and hit `s`:
 
 ```scheme
-(sp-add-tag-pair "s" "\`\`\`scheme" "\`\`\`" nil 'markdown-mode)
+(sp-add-tag-pair "s" "```scheme" "```" nil 'markdown-mode)
 ```
 
 Another use I have for this is inserting "italian quotes" (also used in other languages, called Guillemets) in LaTeX:
