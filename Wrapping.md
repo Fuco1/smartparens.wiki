@@ -31,12 +31,14 @@ The tag wrapping pairs have higher priority than regular tags, that is, if it is
 
 Tags are defined by following function:
 
-    ;; this pair is already present by default. `sp-match-sgml-tags' cuts
-    ;; off everything after the first space: "span class='x'" -> "span".
-    (sp-add-tag-pair "<" "<_>" "</_>" 'sp-match-sgml-tags '(sgml-mode html-mode))
+```scheme
+;; this pair is already present by default. `sp-match-sgml-tags' cuts
+;; off everything after the first space: "span class='x'" -> "span".
+(sp-add-tag-pair "<" "<_>" "</_>" 'sp-match-sgml-tags '(sgml-mode html-mode))
 
-    ;; this pair is already present by default.
-    (sp-add-tag-pair "\\b" "\\begin{_}" "\\end{_}" 'identity '(tex-mode latex-mode))
+;; this pair is already present by default.
+(sp-add-tag-pair "\\b" "\\begin{_}" "\\end{_}" 'identity '(tex-mode latex-mode))
+```
 
 where the arguments are:
 
@@ -46,7 +48,13 @@ where the arguments are:
 4. Transformation function for closing tag. You can use built-in function `identity` to return the tag unchanged
 5. Modes where this is allowed. Tag pairs can't be defined globally. The rationale is that they are highly specialized and the idea of specific tags for specific modes makes more sense.
 
-The character `_` in the format strings is replaced with the inserted text and mirrored to the closing pair. Before inserting text in the closing pair, content of the opening pair is transformed with transformation function. Only one `_` per pair is allowed. The closing tag does not have to contain `_` (then no text is inserted there). If the opening pair doesn't have `_` either, the tag is simply inserted as text and tag insertion mode is not entered. This can be used to form "shortcuts" for commonly used wrappings, such as `(sp-add-tag-pair "2" "**" "**" nil 'markdown-mode)` to mark selected text as bold.
+The character `_` in the format strings is replaced with the inserted text and mirrored to the closing pair. Before inserting text in the closing pair, content of the opening pair is transformed with transformation function. Only one `_` per pair is allowed. The closing tag does not have to contain `_` (then no text is inserted there). If the opening pair doesn't have `_` either, the tag is simply inserted as text and tag insertion mode is not entered. This can be used to form "shortcuts" for commonly used wrappings, such as:
+
+```scheme
+(sp-add-tag-pair "2" "**" "**" nil 'markdown-mode)
+```
+
+to mark selected text as bold.
 
 If the transformation function is `nil`, it automatically defaults to `identity`. Otherwise, it should be a one-argument function that accepts the content of the opening pair and as output gives the content of the closing pair.
 
@@ -56,7 +64,9 @@ You can add different tags for the same trigger in different modes. The mode set
 
 Tags can be removed with `sp-remove-tag-pair` function, which takes as arguments the trigger and the mode where you want to remove it.
 
-    (sp-remove-tag-pair "<" 'sgml-mode) ;; modes can also be list of modes
+```scheme
+(sp-remove-tag-pair "<" 'sgml-mode) ;; modes can also be list of modes
+```
 
 When in tag insertion mode, special key-bindings are active. These are:
 
