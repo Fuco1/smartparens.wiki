@@ -29,7 +29,13 @@ Some functions accept raw prefix argument `C-u C-u`. This makes the function ope
 
 To see if a function accepts raw prefix arguments, you can read its built-in documentation using `C-h f name-of-function`.
 
+When it makes sense, these functions return information about the expression on which they operated most recently. The return value is the same as that of `sp-get-sexp`, that is a plist with keywords `:beg :end :op :cl :prefix` for beginning of the expression, end of expression, opening and closing delimiter and expression prefix (like quotes or splice (`,@`) prefixes in lisp). **However, you should never access this structure directly, as it is subject to change.** Instead, use the `sp-get` macro which can also handle queries for other properties. For a complete description, read the built-in documentation (`C-h f sp-get RET`).
+
+<div class="highlight">
+<b>Legacy info, before commit 161</b>
+
 When it makes sense, the function return the expression on which it operated most recently. The format of return value is the same as of `sp-get-sexp`, that is 4-tuple `(beg-of-expr end-of-expr opening-pair closing-pair)`. For example, `(sp-next-sexp 2)` would return the information about 2nd next expression. This, in combination with `(save-excursion)` macro can be used to quickly query for information about sexps in your own functions.
+</div>
 
 <a name="navigation-functions" />
 # Navigation functions
