@@ -1,3 +1,5 @@
+> This article is describing a LEGACY feature. You should update your smartparens installation and use the most recent version
+
 1. [Repeated wrapping](#repeated-wrapping)
 2. [Wrapping with tags](#wrapping-with-tags)
 

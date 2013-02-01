@@ -111,13 +111,13 @@ Often, I have a form where I sum things, only to realize I don't want to add any
 Instead of wrapping with "regular" tags, like html `<span></span>` pairs, you can also simply wrap the region with predefined text for opening and closing part. This is handy to wrap blocks of code in "code highlight" syntax in markdown. Just select the region and hit `s`:
 
 ```scheme
-(sp-add-tag-pair "s" "```scheme" "```" nil 'markdown-mode)
+(sp-local-tag 'markdown-mode "s" "```scheme" "```")
 ```
 
 Another use I have for this is inserting "italian quotes" (also used in other languages, called Guillemets) in LaTeX:
 
 ```scheme
-(sp-add-tag-pair "i" "\"<" "\">" nil 'latex-mode)
+(sp-local-tag 'latex-mode "i" "\"<" "\">")
 ```
 
 Typing it out is annoying, especially when you are adding them later on or changing the style from other language. Just select the sentence, hit `i` and be done with it! Of course, to do the bulk replacing, you should use `replace-regexp`.
@@ -125,7 +125,7 @@ Typing it out is annoying, especially when you are adding them later on or chang
 You can even add shortcuts for common tags you insert in html or xml. Instead of typing them out each time, you just hit one key. For example:
 
 ```scheme
-(sp-add-tag-pair "b" "<span class=\"bold\">" "</span>" nil 'html-mode)
+(sp-local-tag 'html-mode "b" "<span class=\"bold\">" "</span>")
 ```
 
 <a name="miscellaneous-movement-functions" />

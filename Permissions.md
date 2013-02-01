@@ -1,0 +1,157 @@
+1. [List property inheritance](#list-property-inheritance)
+2. [Actions](#actions)
+3. [Filters](#filters)
+4. [Pre and post insertion hooks](#pre-and-post-insertion-hooks)
+    1. [Hooks for wrapping actions](#hooks-for-wrapping-actions)
+
+All the permissions setting is done using the two functions: `sp-pair` for setting global pair properties and `sp-local-pair` for setting local pair properties.
+
+Each pair has opening and closing delimiter and a number of additional "list properties". These properties are lists of functions, predicates or constants and determine various behaviours of the pair. You can specify all the list properties in one call.
+
+There are additional properties you can set that are not handled by this system. See `M-x customize-group smartparens` for available options. This mostly includes enabling and disabling various heuristics to handle special cases.
+
+<a name="list-property-inheritance" />
+# List property inheritance
+
+**Note:** If this section is not clear, consider looking at the "Actions" or "Filters" sections first to familiarize yourself with the concept of list properties.
+
+When specifying a list of properties for a local pair, you can use special forms to inherit the global values and add or remove some of them locally. To do this, you specify the list with the special structure:
+
+* if the list is a normal list, the global definition is ignored and this list is used locally. This also means that specifying `nil` will simply remove all the values from the list.
+* if the first item in the list is keyword `:add` all the items in the list will be **added** to the global value
+* if the first item in the list is keyword `:rem` all the items in the list will be **removed** from the global value
+* if the list is of the form `((:add ...) (:rem ...))` the items in the "`:add` list" are added and then the items in the "`:rem` list" are removed from the global value.
+
+Therefore, if you first add a global filter and then wish to remove it locally in a specific major mode, you can do it like this:
+
+```scheme
+;; add a global filter
+(sp-pair "'" nil :unless '(sp-point-after-word-p))
+
+;; then remove it in c-mode
+(sp-local-pair 'c-mode "'" nil :unless '(:rem sp-point-after-word-p))
+
+;; same result would be achieved with
+(sp-local-pair 'c-mode "'" nil :unless nil)
+```
+
+By default, all the properties are inherited from the global definition if one exist.
+
+<a name="actions" />
+# Actions
+
+Each pair has with it associated a list of actions that it can perform. The supported actions are:
+
+* insert - autoinsert the closing pair when opening pair is typed.
+* wrap - wrap an active region with this pair if its opening delimiter is typed while region is active.
+
+Both of these actions are enabled for each pair by default. If you want to only use pair for a subset of actions, you can specify the explicit actions set by using the keyword argument (just argument from now on) `:actions`:
+
+```scheme
+(sp-pair "'" "'" :actions '(wrap))          ;; only use '' pair for wrapping
+(sp-pair "%" "%" :actions '(insert))        ;; only use %% pair for auto insertion, never for wrapping
+(sp-pair "(" ")" :actions '(wrap insert))   ;; use () pair for both actions. This is default for each new pair
+```
+
+To disable some action only in a specific major mode, you add the local property for the pair. This is done using the function `sp-local-pair`. To completely disable a pair in a specific mode, you can use `nil` as the list of actions, then no actions will be performed.
+
+```scheme
+(sp-local-pair 'emacs-lisp-mode "'" nil :actions nil)       ;; no '' pair in emacs-lisp-mode
+(sp-local-pair 'markdown-mode "`" nil :actions '(insert))   ;; only use ` for auto insertion in markdown-mode
+```
+
+**Note:** that you have to specify *some* value for the 3rd argument (closing delimiter) in `sp-local-pair`. If you specify nil, the old value is preserved. If you specify a string, this will [[locally override|Pair management]] the definiton of the closing pair.
+
+You can specify the action lists (together with all other properties) in the same call with which you define the pair. This radically cuts down on the number of functions you need to call to completely define a new pair (in the old system, there were 15 specific functions for setting permissions!).
+
+<a name="filters" />
+# Filters
+
+> Note: these filters are used instead of the old sp-add/remove-ban/allow-...-[in-code/string] functions
+
+Each pair has with it associated two lists of predicates that decide if the action should be performed or not. These are the "when" list and "unless" list.
+
+If the "when" list is not empty, at least one predicate on this list has to return true in order for the action to be performed.
+
+If the "unless" list is not empty, none of the predicates must return true in order for the action to be performed.
+
+You can use both lists, in which case the formula is:
+
+```scheme
+(and (test-predicates when-list)
+     (not (test-predicates unless-list)))
+```
+
+This expression has to return true in order for the action to be performed.
+
+To specify the filter lists for the pair, you use the arguments `:when` and `:unless`:
+
+```scheme
+;; The '' pair will autopair UNLESS the point is right after a word, in which case you want to insert a single apostrophe.
+(sp-pair "'" nil :unless '(sp-point-after-word-p))
+
+;; You can also define local filters. Only pair the `' pair inside emacs-lisp-mode WHEN point is inside a string. In other modes, the global definition is used.
+(sp-local-pair 'emacs-lisp-mode "`" nil :when '(sp-in-string-p)))
+```
+
+The built-in predicates are:
+
+* sp-in-string-p - return t if point is inside a string, nil otherwise
+* sp-in-code-p - return t if point is inside code, nil otherwise
+* sp-point-after-word-p - return t if point is after a word character, nil otherwise. This predicate is only tested if the action is `'insert`.
+
+You can supply any number of your own predicates. These predicates should accept three arguments:
+
+* id of the pair, which is the opening delimiter.
+* action - currently `'wrap` or `'insert`.
+* context - currently `'string` or `'code`. Note that the string/code distinction only makes sense in programming modes and modes that define what a "string" is.
+
+Here's a definition of the built-in predicate `sp-point-after-word-p` for your inspiration:
+
+```scheme
+(defun sp-point-after-word-p (id action context)
+  "Return t if point is after a word, nil otherwise.  This
+predicate is only tested on \"insert\" action."
+  (when (eq action 'insert)
+    (save-excursion
+      (backward-char 1)
+      (looking-back "\\sw\\|\\s_"))))
+```
+
+<a name="pre-and-post-insertion-hooks" />
+# Pre and post insertion hooks
+
+Each pair has with it associated two lists of functions that are executed before and after an action is performed with this pair. These lists are:
+
+* pre-handlers - functions that run *before* the action is executed.
+* post-handlers - functions that run *after* the action is executed.
+
+These lists are specified by using argument `:pre-handlers` and `:post-handlers` respectivelly.
+
+With these handlers (or hooks, using standard emacs terminology) you can perform various actions after the autoinsertions or wrappings. For example, a simple function might be used to automatically add newlines and position the point inside a {} block in `c-mode`:
+
+```scheme
+(defun my-open-block-c-mode (id action context)
+  (when (eq action 'insert)
+    (newline)
+    (newline)
+    (indent-according-to-mode)
+    (previous-line)
+    (indent-according-to-mode)))
+```
+
+To add this function to the {} pair post-handlers:
+
+```scheme
+;; we use :add to keep any global handlers. If you want to replace them, simply specify the "bare list" as an argument: '(my-open-block-c-mode)
+(sp-local-pair 'c-mode "{" nil :post-handlers '(:add my-open-block-c-mode))
+```
+
+Of course, you can perform tasks of any complexity in these hooks, but it's a good idea to keep them as simple as possible so the "editing flow" won't be disrupted (e.g.: connecting to wikipedia and fetching 100 pages in a post-handler is *not* a good idea :)).
+
+<a name="hooks-for-wrapping-actions" />
+## Hooks for wrapping actions
+
+Due to the nature of the wrapping action, the pre-handlers are **NOT** executed for this action. If you wish to query for information about the last wrap in the post handler, you can use the `sp-last-wrapped-region` variable to do so.
+
+If you change the positions of the opening and closing delimiters (for example by opening new lines or inserting text), you should also update the `sp-last-wrapped-region` variable to reflect these changes, otherwise some functions might not work correctly (repeated wrapping and last wrap deletion for example). See the documentation for this variable for details.

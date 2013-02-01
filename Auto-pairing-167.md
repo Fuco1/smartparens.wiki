@@ -1,3 +1,5 @@
+> This article is describing a LEGACY feature. You should update your smartparens installation and use the most recent version
+
 1. [Mode permissions](#mode-permissions)
     1. [Global permissions](#global-permissions)
     2. [Local permissions](#local-permissions)
@@ -67,7 +69,7 @@ You can remove local bans with `sp-remove-local-ban-insert-pair` function. If ca
 
 Similar functions work for the allow list. They are called `sp-add-local-allow-insert-pair` and `sp-remove-local-allow-insert-pair`. The calling conventions are the same.
 
-You should use the allow permissions if you only want to allow a pair in specific list of major modes, not the function `sp-add-local-pair`, which does **not** provide this functionality (see [[pair management]] for the description).
+You should use the allow permissions if you only want to allow a pair in specific list of major modes, not the function `sp-add-local-pair`, which does **not** provide this functionality (see [[pair management|pair management 167]] for the description).
 
 <a name="permissions-based-on-context-around-point" />
 # Permissions based on context around point
@@ -130,6 +132,6 @@ The following example function disable auto insertion of ' pair if it is preceed
        (t (looking-back "\\\\sw\\\\|\\\\s_"))))))
 ```
 
-**Note**: the effect of this example can be achieved with the regular ban-in-string and ban methods (you can ban the pair in text modes you use, and ban it in strings globally). The most common text modes are already disabled [[by default|default configuration]].
+**Note**: the effect of this example can be achieved with the regular ban-in-string and ban methods (you can ban the pair in text modes you use, and ban it in strings globally). The most common text modes are already disabled by default.
 
 You can supply any number of similar functions.

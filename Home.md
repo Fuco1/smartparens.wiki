@@ -9,6 +9,12 @@ Welcome to the smartparens wiki! Here, you can find all the up-to-date documenta
 
 You should read the [[important announcements]] about the latest releases of smartparens if you already are a user. This page includes latest developement and changes that might "break" backward compatibility.
 
+Sometimes, parts of the pages on this wiki are quoted like this:
+
+> this is an information about a legacy feature
+
+These parts are notes about legacy features to provide context for old users when a feature or configuration changes.
+
 <a name="what-is-this-package-about?" />
 # What is this package about?
 
@@ -51,7 +57,7 @@ The process of installing smartparens is as simple as calling `package-install`.
 Here's a list of features smartparens provide, complete with detailed explanation on how to fine-tune it to your very own taste.
 
 * [[Pair management]]. How do add and remove pairs, how to overload global pairs locally.
-* [[Auto pairing]]. How to set permissions for each pair, to restrict in which modes and which contexts it is permitted to automatically insert the closing pair.
+* [[Permissions]]. How to set permissions for each pair, to restrict in which modes and which contexts it is permitted to automatically insert the closing pair or wrap the active region. Also set up post insertion hooks to perform custom operations after smartparens actions.
 * [[Wrapping]]. Automatically wrap active regions with pairs or structured tags (for example html tags). Learn how to add or remove tags and how you can customize wrapping to fit your needs.
 * [[Automatic escaping]]. Were you ever annoyed by quote escaping in strings? Well, no more! Learn how you can let smartparens do the boring for you.
 * [[Navigation|Working with expressions]]. Navigating balanced expressions is a powerful way to move around in buffers and edit code. Learn how you can quickly jump back and forth around the paired expressions.
