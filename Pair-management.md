@@ -1,4 +1,4 @@
-> **Note:** Prior to commit 167 a completely different management interface was used. If you run a legacy version of spartmarens, we urge you to update to the most recent version. If for any reason you wish to continue using the old version, the old documentation is available [[here|Auto pairing 167]].
+> **Note:** Prior to commit 167 a completely different management interface was used. If you run a legacy version of spartmarens, we urge you to update to the most recent version. If for any reason you wish to continue using the old version, the old documentation is available [[here|Pair management 167]].
 
 1. [Adding pairs](#adding-pairs)
 2. [Removing pairs](#removing-pairs)

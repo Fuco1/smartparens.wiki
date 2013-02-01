@@ -87,10 +87,13 @@ This expression has to return true in order for the action to be performed.
 To specify the filter lists for the pair, you use the arguments `:when` and `:unless`:
 
 ```scheme
-;; The '' pair will autopair UNLESS the point is right after a word, in which case you want to insert a single apostrophe.
+;; The '' pair will autopair UNLESS the point is right after a word,
+;; in which case you want to insert a single apostrophe.
 (sp-pair "'" nil :unless '(sp-point-after-word-p))
 
-;; You can also define local filters. Only pair the `' pair inside emacs-lisp-mode WHEN point is inside a string. In other modes, the global definition is used.
+;; You can also define local filters. Only pair the `' pair inside
+;; emacs-lisp-mode WHEN point is inside a string. In other modes, the
+;; global definition is used.
 (sp-local-pair 'emacs-lisp-mode "`" nil :when '(sp-in-string-p)))
 ```
 
@@ -143,7 +146,9 @@ With these handlers (or hooks, using standard emacs terminology) you can perform
 To add this function to the {} pair post-handlers:
 
 ```scheme
-;; we use :add to keep any global handlers. If you want to replace them, simply specify the "bare list" as an argument: '(my-open-block-c-mode)
+;; we use :add to keep any global handlers. If you want to replace
+;; them, simply specify the "bare list" as an argument:
+;; '(my-open-block-c-mode)
 (sp-local-pair 'c-mode "{" nil :post-handlers '(:add my-open-block-c-mode))
 ```
 
