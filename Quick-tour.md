@@ -49,7 +49,7 @@ To add aditional pairs, change permissions and add your own custom functions, yo
 <a name="usage" />
 # Usage
 
-The first basic feature is [[autopairing|auto pairing]] of "pairable" characters like `(` `[` `{` `"` etc. When you type some of those, the closing pair is simply inserted for you and the point is placed in between them. You can [[add new pairs|Pair management]] specific to major modes you use.
+The first basic feature is autopairing of "pairable" characters like `(` `[` `{` `"` etc. When you type some of those, the closing pair is simply inserted for you and the point is placed in between them. You can [[add new pairs|Pair management]] specific to major modes you use.
 
 Another feature is [[region wrapping|wrapping]]. To wrap a region in a pair, simply select the region and type the *opening* pair and the region will be wrapped from both sides. In html and other modes, you can wrap with html tags like `<span>`. Simply select a region and type `<`. Smartparens will enter a special mode where you'll enter the name of the tag and possible html arguments (like `class="list"` etc.).
 
