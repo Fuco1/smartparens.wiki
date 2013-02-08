@@ -24,6 +24,10 @@ Note: the lists in the config are "funny" to better support CVS diffs.
                  inferior-emacs-lisp-mode
                  lisp-interaction-mode
                  scheme-mode
+                 lisp-mode
+                 eshell-mode
+                 slime-repl-mode
+                 clojure-mode
                  common-lisp-mode
                  )
   ;; disable ', it's the quote character!
