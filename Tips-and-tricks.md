@@ -37,16 +37,16 @@ Or, you realize that after you wrote the "then" form you want to swap the "branc
       (code 1)
       (code 2)
       (code 3))
-    )
+  )
 
 ;; just hit C-u C-<left> (sp-forward-barf-sexp everthing) and the code becomes:
 
 (if (condition)
-    (progn|)     ;; now fill the progn and re-indent the defun. Done!
-      (code 1)
-      (code 2)
-      (code 3)
-    )
+    (progn|)     ;; now fill the progn. Done!
+  (code 1)
+  (code 2)
+  (code 3)
+  )
 ```
 
 <a name="use-the-self-argument" />
@@ -65,6 +65,8 @@ Another useful use is to jump to beginning or end of the list. You can do this w
 ;; after hitting C-u C-u C-M-a
 (this is (some long) and {complicated list} of [various things] hah|)
 ```
+
+**Note:** from commit 181 smartparens provides function abbreviations for these operations: `sp-beginning-of-sexp` and `sp-end-of-sexp`.
 
 <a name="use-sp-select-next-thing-with-wrapping" />
 # Use sp-select-next-thing with wrapping
