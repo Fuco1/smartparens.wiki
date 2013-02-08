@@ -23,7 +23,10 @@ All of them accept an optional argument `back`. When set to `t` the function wil
 For example, in the foolowing text the call to `sp-get-sexp` would return information about the `(gravida vitae)` expression:
 
 ```scheme
-|Lorem ipsum dolor sit amet, consectetuer adipiscing elit. Praesent libero orci, auctor sed, faucibus vestibulum, (gravida vitae), arcu. Nunc posuere. Suspendisse potenti. Praesent in arcu ac nisl ultricies ultricies. Fusce eros.
+|Lorem ipsum dolor sit amet, consectetuer adipiscing
+elit. Praesent libero orci, auctor sed, faucibus vestibulum, (gravida
+vitae), arcu. Nunc posuere. Suspendisse potenti. Praesent in arcu ac
+nisl ultricies ultricies. Fusce eros.
 ```
 
 `sp-get-string` returns the first closed string it encounters, skipping symbols to get there. Strings are detected using the `(nth 3 (syntax-ppss))` call, which uses an internal emacs expression parser. Therefore, strings are only recognized when the mode sets the syntax-table accordingly.
