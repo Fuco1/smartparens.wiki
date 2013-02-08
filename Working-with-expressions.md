@@ -51,6 +51,8 @@ sp-up-sexp (&optional arg)              ;; C-M-e
 sp-backward-up-sexp (&optional arg)     ;; C-M-u
 sp-next-sexp (&optional arg)            ;; C-M-n
 sp-previous-sexp (&optional arg)        ;; C-M-p
+sp-beginning-of-sexp ()                 ;; C-S-a
+sp-end-of-sexp ()                       ;; C-S-d
 ```
 
 These functions work pretty much exactly the same as the emacs-built in versions without `sp-` prefix, but operate on all user defined strictly balanced expressions. Strictly balanced means that `|( [ ) ]` will jump to `( [ |) ]`, not `( [ ) |]` as the default `forward-sexp` would.
@@ -71,11 +73,13 @@ Here's a quick summary for each navigation function. For the complete info consu
 * `sp-backward-up-sexp` - Jump up backwards one level from the current balanced expressions. This means skipping all the enclosed expressions within *this* backwards and then jumping *before* the opening pair.
 * `sp-next-sexp` - Jump to the *beginning* of following balanced expression. If there is no following expression on the current level, jump one level up backward, effectively doing `sp-backward-up-sexp`.
 * `sp-previous-sexp` - Jump to the *end* of the previous balanced expression. If there is no previous expression on the current level, jupm one level up forward, effectively doing `sp-up-sexp`.
+* `sp-beginning-of-sexp` - Jump to the beginning of current sexp, that is after the opening delimiter.
+* `sp-end-of-sexp` - Jump to the end of current sexp, that is before the closing delimiter.
 
 <a name="manipulation-functions" />
 # Manipulation functions
 
-Some functions, especially slurp/barf functions are inspired by [paredit](http://emacswiki.org/emacs/ParEdit) package and work roughly the same. However, they can accept *optional prefix arguments* modify their behaviour.
+Some functions, especially slurp/barf functions are inspired by [paredit](http://emacswiki.org/emacs/ParEdit) package and work roughly the same. However, they can accept *optional prefix arguments* to modify their behaviour.
 
 List of manipulation functions:
 
