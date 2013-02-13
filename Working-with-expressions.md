@@ -91,8 +91,8 @@ sp-unwrap-sexp (&optional arg)                      ;; M-<delete>
 sp-backward-unwrap-sexp (&optional arg)             ;; M-<backspace>
 
 sp-splice-sexp (&optional arg)                      ;; M-D
-sp-splice-sexp-killing-forward ()                   ;; C-M-<delete>
-sp-splice-sexp-killing-backward ()                  ;; C-M-<backspace>
+sp-splice-sexp-killing-forward (&optional arg)      ;; C-M-<delete>
+sp-splice-sexp-killing-backward (&optional arg)     ;; C-M-<backspace>
 sp-splice-sexp-killing-around (&optional arg)       ;; C-S-<backspace>
 
 sp-split-sexp ()                                    ;; none
@@ -116,8 +116,8 @@ Here's a quick summary for each manipulation function. For the complete info con
 * `sp-unwrap-sexp` - Remove the wrapping pair from the *following* expression. Following expression is one returned by `sp-forward-sexp`.
 * `sp-backward-unwrap-sexp` - Remove the wrapping pair from the *previous* expression. Previous expression is one returned by `sp-backward-sexp`.
 * `sp-splice-sexp` - Remove the wrapping pair from *this* expression. With arg, do this on Nth enclosing expression as if first navigated with `sp-up-sexp`.
-* `sp-splice-sexp-killing-forward` -  Remove the wrapping pair from *this* expression and kill everything between `(point)` and end of this expression.
-* `sp-splice-sexp-killing-backward` -  Remove the wrapping pair from *this* expression and kill everything between the beginning of this expression and `(point)`.
+* `sp-splice-sexp-killing-forward` -  Remove the wrapping pair from *this* expression and kill everything from the end of expression before `(point)` to end of this expression.
+* `sp-splice-sexp-killing-backward` -  Remove the wrapping pair from *this* expression and kill everything from the beginning of this expression to beginning of expression after `(point)`.
 * `sp-splice-sexp-killing-around` - Remove the wrapping pair from *this* expression and kill everything inside save for ARG next expressions.
 * `sp-split-sexp` - Split the current list using the enclosing delimiters.
 * `sp-forward-slurp-sexp` - Extend the current list by one balanced expression or symbol by moving the *closing* delimiter.
