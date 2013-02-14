@@ -12,7 +12,11 @@ In the function lists, after each function in comment is the "recommended" bindi
 
 to do the local binding. Note that this has to occur *after* `smartparens-mode` is loaded, otherwise the `sp-keymap` variable will be void. See the [[example configuration]] for the example of working code of how to set the bindings.
 
-Each function where it makes sense comes with forward and backward version, where the backward version does the same thing as forward but in reverse direction.
+You can use the function `sp-use-paredit-bindings` to setup the key bindings to smartparens functions with key bindings of corresponding paredit functions. However, not all functions will get a key binding so if you wish to add the functions from smartparens that are *not* in paredit you have to bind them manually.
+
+You can use the function `sp-use-smartparens-bindings` to setup the key bindings to smartparens functions to the same values as seen in [[example configuration]].
+
+Each function where it makes sense comes with forward and backward version, where the backward version does the same thing as forward but in reverse direction. Therefore, if you only bind the forward version you can still access the backward version using `negative-prefix`, by default bound to `C--`, `M--` and `C-M--`. Therefore, if you have `sp-kill-sexp` on `C-M-k` then using `C-M-- C-M-k` will behave the same as calling `sp-backward-kill-sexp`.
 
 These functions mostly mirror names of the built-in emacs functions and work in roughly same way, as would be expected by most users. However, if you are experiencing "weird" or unexpected behaviour, check the built-in description with `C-h f name-of-function`, where the behaviour and accepted arguments are explained in detail.
 
