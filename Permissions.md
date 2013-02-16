@@ -13,7 +13,7 @@ There are additional properties you can set that are not handled by this system.
 <a name="list-property-inheritance" />
 # List property inheritance
 
-**Note:** If this section is not clear, consider looking at the "Actions" or "Filters" sections first to familiarize yourself with the concept of list properties.
+**Note:** if this section is not clear, consider looking at the "Actions" or "Filters" sections first to familiarize yourself with the concept of list properties.
 
 When specifying a list of properties for a local pair, you can use special forms to inherit the global values and add or remove some of them locally. To do this, you specify the list with the special structure:
 
@@ -56,11 +56,12 @@ Both of these actions are enabled for each pair by default. If you want to only 
 To disable some action only in a specific major mode, you add the local property for the pair. This is done using the function `sp-local-pair`. To completely disable a pair in a specific mode, you can use `nil` as the list of actions, then no actions will be performed.
 
 ```scheme
-(sp-local-pair 'emacs-lisp-mode "'" nil :actions nil)       ;; no '' pair in emacs-lisp-mode
-(sp-local-pair 'markdown-mode "`" nil :actions '(insert))   ;; only use ` for auto insertion in markdown-mode
+(sp-local-pair 'emacs-lisp-mode "'" nil :actions nil)           ;; no '' pair in emacs-lisp-mode
+(sp-local-pair 'markdown-mode "`" nil :actions '(insert))       ;; only use ` for auto insertion in markdown-mode
+(sp-local-pair 'latex-mode "\\"" nil :actions '(:rem insert))   ;; do not use " for insert action but use it for any other action
 ```
 
-**Note:** that you have to specify *some* value for the 3rd argument (closing delimiter) in `sp-local-pair`. If you specify nil, the old value is preserved. If you specify a string, this will [[locally override|Pair management]] the definiton of the closing pair.
+**Note:** you have to specify *some* value for the 3rd argument (closing delimiter) in `sp-local-pair`. If you specify nil, the old value is preserved. If you specify a string, this will [[locally override|Pair management]] the definiton of the closing pair.
 
 You can specify the action lists (together with all other properties) in the same call with which you define the pair. This radically cuts down on the number of functions you need to call to completely define a new pair (in the old system, there were 15 specific functions for setting permissions!).
 
