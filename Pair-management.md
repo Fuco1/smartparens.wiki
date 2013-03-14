@@ -49,28 +49,30 @@ Since some pairs are so common that virtually every user would insert them, smar
 ("("     . ")")     ;; parens (yay lisp)
 ("["     . "]")     ;; brackets
 ("{"     . "}")     ;; braces (a.k.a. curly brackets)
-("`"     . "'")     ;; latex strings. tap twice for latex double quotes
+("`"     . "`")     ;; latex strings. tap twice for latex double quotes
 ```
+
+> From commit 233 the default pair for \` is \`, not single tick '. The default configuration reflects this and adds `' pairing for emacs modes and latex modes.
 
 <a name="local-pair-definitions" />
 # Local pair definitions
 
-Sometimes, a globally defined pair is not appropriate for certain major modes. You can redefine globally defined pairs to have different definition in specific major modes. For example, globally defined pair \`' is used in `emacs-lisp-mode` for links in comments and in `LaTeX-mode` for quotes. However, in `markdown-mode`, a pair \`\` is used instead to insert inline code. Since they share the opening sequence (the "trigger"), it's impossible to have both defined globally at the same time. Therefore, it is desired to redefine this global pair to this new value locally.
+Sometimes, a globally defined pair is not appropriate for certain major modes. You can redefine globally defined pairs to have different definition in specific major modes. For example, globally defined pair \`\` is used in `markdown-mode` to insert inline code. However, `emacs-lisp-mode` uses \`' for links in comments and in `LaTeX-mode` this pair is used for quotes. Since they share the opening sequence (the "trigger"), it's impossible to have both defined globally at the same time. Therefore, it is desired to redefine this global pair to this new value locally.
 
 That is accompilshed by using this function:
 
 ```scheme
-(sp-local-pair 'markdown-mode "`" "`") ;; adds `` as a local pair in markdown-mode
+(sp-local-pair 'emacs-lisp-mode "`" "'") ;; adds `' as a local pair in emacs-lisp-mode
 ```
 
 If a global pair with the same trigger does not exist, this pair is defined locally and will only be used in the specified mode. Therefore, you do not need to define a pair globally and then overload it locally. The local definition is sufficient.
 
-Instead of one mode, you can also specify a list to handle multiple related modes at the same time (for example `'(markdown-mode gfm-mode rst-mode)`).
+Instead of one mode, you can also specify a list to handle multiple modes at the same time (for example `'(emacs-lisp-mode LaTeX-mode)`).
 
 Local pairs can be removed by caling `sp-local-pair` with optional keyword argument `:actions` with value `:rem`:
 
 ```scheme
-(sp-local-pair 'markdown-mode "`" nil :actions :rem)
+(sp-local-pair LaTeX-mode "`" nil :actions :rem)
 ```
 
 **Important**: this only removes the pairs you have previously added using `sp-local-pair`. It does not remove/disable a global pair in the specified mode. If you want to disable some pair in specific modes, set its permissions accordingly.
