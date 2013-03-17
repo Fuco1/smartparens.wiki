@@ -91,6 +91,9 @@ List of manipulation functions:
 sp-kill-sexp (&optional arg)                        ;; C-M-k
 sp-backward-kill-sexp (&optional arg)               ;; C-- C-M-k
 
+sp-copy-sexp (&optional arg)                        ;; C-M-w
+sp-backward-copy-sexp (&optional arg)               ;; C-- C-M-w
+
 sp-unwrap-sexp (&optional arg)                      ;; M-<delete>
 sp-backward-unwrap-sexp (&optional arg)             ;; M-<backspace>
 
@@ -117,6 +120,8 @@ Here's a quick summary for each manipulation function. For the complete info con
 
 * `sp-kill-sexp` - Kill the *next* balanced expression. If point is inside one and there's no following expression, kill the enclosing expression instead.
 * `sp-backward-kill-sexp` - Kill the *previous* balanced expression.
+* `sp-copy-sexp` - Copy the *next* balanced expression in the kill ring without actually killing it. Prefix arguments work like for `sp-kill-sexp`.
+* `sp-backward-copy-sexp` - Copy the *previous* balanced expression.
 * `sp-unwrap-sexp` - Remove the wrapping pair from the *following* expression. Following expression is one returned by `sp-forward-sexp`.
 * `sp-backward-unwrap-sexp` - Remove the wrapping pair from the *previous* expression. Previous expression is one returned by `sp-backward-sexp`.
 * `sp-splice-sexp` - Remove the wrapping pair from *this* expression. With arg, do this on Nth enclosing expression as if first navigated with `sp-up-sexp`.
