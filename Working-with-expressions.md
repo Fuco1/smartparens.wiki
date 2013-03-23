@@ -103,7 +103,7 @@ sp-splice-sexp-killing-backward (&optional arg)     ;; C-M-<backspace>
 sp-splice-sexp-killing-around (&optional arg)       ;; C-S-<backspace>
 
 sp-split-sexp ()                                    ;; none
-sp-join-sexp ()                                     ;; none
+sp-join-sexp (&optional arg)                        ;; none
 
 sp-forward-slurp-sexp (&optional arg)               ;; C-<right>
 sp-forward-barf-sexp (&optional arg)                ;; C-<left>
