@@ -92,6 +92,8 @@ This can also be easily turned into a macro and bound to a key, for example `C-(
 
 Of course, if you wish to wrap more than one thing, you can simply prefix the selection command with a numeric argument: `C-2 C-] (` will select two things and wrap them with (. Or, in the case of `my-wrap-with-paren` function bound to `C-(` simply use `C-2 C-(`.
 
+From commit 250, smartparens can generate these functions automatically if you provide a `:bind <keybinding>` argument in the `sp-pair` or `sp-local-pair` definition. See [[Pair management]] for more information.
+
 <a name="use-the-splicing-functions" />
 # Use the splicing functions
 

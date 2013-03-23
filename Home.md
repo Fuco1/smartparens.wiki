@@ -3,6 +3,7 @@
 3. [Information for new users](#information-for-new-users)
     1. [Are you casual emacs user?](#are-you-casual-emacs-user?)
     2. [Are you experienced emacs user?](#are-you-experienced-emacs-user?)
+    3. [Are you paredit user?](#are-you-paredit-user?)
 4. [Are you an elisp developer?](#are-you-an-elisp-developer?)
 
 Welcome to the smartparens wiki! Here, you can find all the up-to-date documentation for spartparens package.
@@ -67,6 +68,11 @@ Here's a list of features smartparens provide, complete with detailed explanatio
 
 * [[Example configuration]]. Author's current working smartparens configuration. See how the knowledge you've just obtained works in practice.
 * [[Default configuration]]. Smartparens ships with powerful default configuration. Chances are that you won't even need to configure anything at all! Look at the internals and see how is smartparens configured by default.
+
+<a name="are-you-paredit-user?" />
+### Are you paredit user?
+
+Among other features, smartparens also replicate a lot of paredit functionality and extend it to arbitrary pairs and modes. It also provides many improvements like adding numeric or raw prefix arguments to modify the behaviour of these commands. Read the [[Paredit and smartparens]] article for comparsion of paredit and smartparens features.
 
 <a name="are-you-an-elisp-developer?" />
 # Are you an elisp developer?
