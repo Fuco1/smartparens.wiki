@@ -102,6 +102,9 @@ sp-splice-sexp-killing-forward (&optional arg)      ;; C-M-<delete>
 sp-splice-sexp-killing-backward (&optional arg)     ;; C-M-<backspace>
 sp-splice-sexp-killing-around (&optional arg)       ;; C-S-<backspace>
 
+sp-convolute-sexp (&optional arg)                   ;; none
+sp-absorb-sexp (&optional arg)                      ;; none
+
 sp-split-sexp ()                                    ;; none
 sp-join-sexp (&optional arg)                        ;; none
 
@@ -129,6 +132,8 @@ Here's a quick summary for each manipulation function. For the complete info con
 * `sp-splice-sexp-killing-forward` -  Remove the wrapping pair from *this* expression and kill everything from the end of expression before `(point)` to end of this expression.
 * `sp-splice-sexp-killing-backward` -  Remove the wrapping pair from *this* expression and kill everything from the beginning of this expression to beginning of expression after `(point)`.
 * `sp-splice-sexp-killing-around` - Remove the wrapping pair from *this* expression and kill everything inside save for ARG next expressions.
+* `sp-convolute-sexp` - Move the expressions before point in the current list before the enclosing list.
+* `sp-absorb-sexp` - Absorb the preceding expression. This is like backward slurp but also moves the expressions before point with the opening delimiter.
 * `sp-split-sexp` - Split the current list using the enclosing delimiters.
 * `sp-join-sexp` - Join the expressions before and after point into one.
 * `sp-forward-slurp-sexp` - Extend the current list by one balanced expression or symbol by moving the *closing* delimiter.
