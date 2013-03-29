@@ -2,8 +2,9 @@
 2. [Use the self argument](#use-the-self-argument)
 3. [Use sp-select-next-thing with wrapping](#use-sp-select-next-thing-with-wrapping)
 4. [Use the splicing functions](#use-the-splicing-functions)
-5. [Use wrapping with tags to create shortcuts for common wrapping operations](#use-wrapping-with-tags-to-create-shortcuts-for-common-wrapping-operations)
-6. [Miscellaneous movement functions](#miscellaneous-movement-functions)
+5. [Use the type prefixes](#use-the-type-prefixes)
+6. [Use wrapping with tags to create shortcuts for common wrapping operations](#use-wrapping-with-tags-to-create-shortcuts-for-common-wrapping-operations)
+7. [Miscellaneous movement functions](#miscellaneous-movement-functions)
 
 This page contains various tips and tricks on using smartparens. Most of the examples show just one or two functions, but the "trick" is usually as generic as possible. You are therefore advised to read the documentation of all functions.
 
@@ -108,6 +109,50 @@ Often, I have a form where I sum things, only to realize I don't want to add any
   (this should execute always)
   (FOREVER)
 ```
+
+<a name="use-the-type-prefixes" />
+# Use the type prefixes
+
+This feature is similar to what `vim` calls "text objects". Instead of operating on all "things" as smartparens sees them, you can specifically select one type of things that the next command will recognize. Currently, three types of objects are supported: symbols, paired expressions and SGML tags.
+
+To select the type, you use the "prefix" argument:
+
+```scheme
+(sp-prefix-symbol-object)
+(sp-prefix-pair-object)
+(sp-prefix-tag-object)
+```
+
+and then call the command normally. One limitation is that this command has to be bound to a keyboard sequence.
+
+Here are some examples of possible use. The | symbol will represent the point. Remember that all the commands need to be bound to a key sequence. I fully write them out for clarity.
+
+    ;; I wish to jump out of the <p> tag, but calling sp-up-sexp would jump after the )
+    ;; use: sp-prefix-tag-object sp-up-sexp
+    <p> this is some text (with a |note in parens) and more </p>
+    results into
+    <p> this is some text (with a note in parens) and more </p>|
+
+    ;; I wish to jump over two paired expressions, ignoring the stuff inbetween
+    ;; use: C-u 2 sp-prefix-pair-object sp-forward-sexp
+    ;; or shorter: C-2 sp-prefix-pair-object sp-forward-sexp
+    |foo bar baz (pair number one) and more things we don't care about (and pair two) and more
+    results into
+    foo bar baz (pair number one) and more things we don't care about (and pair two)| and more
+
+    ;; I wish to jump over four symbols ignoring any structure.
+    ;; use: C-4 sp-prefix-symbol-object sp-forward-sexp
+    a |word <p> inside (tag and pair) </p>
+    results into
+    a word <p> inside (tag| and pair) </p>
+
+    ;; I wish to transpose two SGML tags
+    ;; use: sp-prefix-tag-object sp-transpose-sexp
+    first <b>word</b> and |another <b>expression</b>
+    results into
+    first <b>expression</b> and another <b>word</b>|
+
+You can see that these commands can be really powerful and precise. If you come up with some clever use, please let me know, I'll add it here ;)
 
 <a name="use-wrapping-with-tags-to-create-shortcuts-for-common-wrapping-operations" />
 # Use wrapping with tags to create shortcuts for common wrapping operations
