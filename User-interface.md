@@ -1,4 +1,4 @@
-When you type in a pair that smartparens [[auto-complete|auto pairing]], it keeps the information about this pair in a special structure called overlay. These overlays can also accept text properties, which means they can be highlighted to inform the user that something "special" is going on. For example, while the overlay is active, the closing pair is automatically skipped if it is typed in (so as not to end up with `(word)|)`).
+When you type in a pair that smartparens [[auto-complete|Permissions]], it keeps the information about this pair in a special structure called overlay. These overlays can also accept text properties, which means they can be highlighted to inform the user that something "special" is going on. For example, while the overlay is active, the closing pair is automatically skipped if it is typed in (so as not to end up with `(word)|)`).
 
 Similar technique is used for the partial wrapping overlays and tag insertion mode (used in [[wrapping with tags|wrapping]]).
 
@@ -6,7 +6,7 @@ Smartparens uses its own faces (something similar to "css classes") to manage th
 
 ```scheme
 (defface sp-pair-overlay-face
-  '((t (:background "#004a5d")))
+  '((t (:inherit highlight)))
   "The face used to highlight pair overlays."
   :group 'smartparens)
 
@@ -21,7 +21,7 @@ Smartparens uses its own faces (something similar to "css classes") to manage th
   :group 'smartparens)
 ```
 
-The default values are set to be "pleasant" on the `tango-dark` color scheme. You can customize any of them using `M-x customize-face name-of-face` facility.
+You can customize any of them using `M-x customize-face name-of-face` facility.
 
 If you do not wish to have any highlightning at all, you can customize variables:
 
