@@ -11,14 +11,17 @@ There are four functions that return what we call a "thing", either a symbol, st
 
 ```scheme
 sp-get-sexp (&optional back)
+sp-get-paired-expression (&optional back)
+sp-get-sgml-tag (&optional back)
 sp-get-string (&optional back)
 sp-get-symbol (&optional back)
 sp-get-thing (&optional back)
+sp-get-whitespace () ;; special, return the whitespace around point.
 ```
 
 All of them accept an optional argument `back`. When set to `t` the function will search for the thing in backward direction. None of these functions move the point or change the buffer in any way.
 
-`sp-get-sexp` returns the first balanced expression it encounters, skipping symbols and strings to get there. Right now, only expressions where the opening and closing delimiter is different are supported.
+`sp-get-sexp` returns the first balanced expression it encounters, skipping symbols and strings to get there. Right now, only expressions where the opening and closing delimiter is different are supported. This function also consider SGML tags and other special kinds of balanced expressions. If you want to search for just a specific type of a balanced expression, use the specialized functions.
 
 For example, in the foolowing text the call to `sp-get-sexp` would return information about the `(gravida vitae)` expression:
 
@@ -28,6 +31,10 @@ elit. Praesent libero orci, auctor sed, faucibus vestibulum, (gravida
 vitae), arcu. Nunc posuere. Suspendisse potenti. Praesent in arcu ac
 nisl ultricies ultricies. Fusce eros.
 ```
+
+`sp-get-paired-expression` works the same way as `sp-get-sexp` but only considers the pairs delimited by entries on `sp-pair-list`
+
+`sp-get-sgml-tag` works the same way as `sp-get-sexp` but only considers the SGML tags (html/xml etc.).
 
 `sp-get-string` returns the first closed string it encounters, skipping symbols to get there. Strings are detected using the `(nth 3 (syntax-ppss))` call, which uses an internal emacs expression parser. Therefore, strings are only recognized when the mode sets the syntax-table accordingly.
 
@@ -39,7 +46,7 @@ nisl ultricies ultricies. Fusce eros.
 
 Point at 0 return `Lorem`, point at 1 return `dolor` and point at 2 return `adipiscing`
 
-Finally, `sp-get-thing` simply returns the closest of the three things above.
+Finally, `sp-get-thing` simply returns the closest of all the things above.
 
 All of these functions use the same return value format, which is a plist containing 5 key-value pairs (for example `(:beg 1 :end 23 :op "(" :cl ")" :prefix "")`). However, you should *never* access this return value directly using `plist-get` and always use the `sp-get` macro. This allows us to make internal changes to the return format without breaking your code.
 
