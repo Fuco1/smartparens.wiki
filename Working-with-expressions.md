@@ -16,6 +16,8 @@ You can use the function `sp-use-paredit-bindings` to setup the key bindings to 
 
 You can use the function `sp-use-smartparens-bindings` to setup the key bindings to smartparens functions to the same values as seen in [[example configuration]].
 
+From commit 280 you can also use the customize options `sp-base-key-bindings` and `sp-override-key-bindings` to set up keybindings for smartparens.
+
 Each function where it makes sense comes with forward and backward version, where the backward version does the same thing as forward but in reverse direction. Therefore, if you only bind the forward version you can still access the backward version using `negative-prefix`, by default bound to `C--`, `M--` and `C-M--`. Therefore, if you have `sp-kill-sexp` on `C-M-k` then using `C-M-- C-M-k` will behave the same as calling `sp-backward-kill-sexp`.
 
 These functions mostly mirror names of the built-in emacs functions and work in roughly same way, as would be expected by most users. However, if you are experiencing "weird" or unexpected behaviour, check the built-in description with `C-h f name-of-function`, where the behaviour and accepted arguments are explained in detail.
