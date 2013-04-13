@@ -36,6 +36,8 @@ Almost all features are fully customizable via `M-x customize-group smartparens`
 
 If you like watching screencasts better than reading documentation, there's also a [youtube presentation](http://www.youtube.com/watch?v=ykjRUr7FgoI&list=PLP6Xwp2WTft7rAMgVPOTI2OE_PQlKGPy7&feature=plpp_play_all). It's in 2 parts because youtube didn't allow me to upload it in one video. Switch to 480p! Note that this presentation only talks about features up to commit ~40, so many of the newer features are not covered (those will hopefully be covered in future video).
 
+**NEW:** Presentation number two [on navigation commands](http://www.youtube.com/watch?v=5pRxm0zXgas) is up!
+
 <a name="information-for-new-users" />
 # Information for new users
 
