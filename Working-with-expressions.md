@@ -1,6 +1,7 @@
 1. [Arguments and return values](#arguments-and-return-values)
-2. [Navigation functions](#navigation-functions)
-3. [Manipulation functions](#manipulation-functions)
+2. [Special prefix commands](#special-prefix-commands)
+3. [Navigation functions](#navigation-functions)
+4. [Manipulation functions](#manipulation-functions)
 
 Smartparens provides multitude of functions to navigate and manipulate balanced expressions (s-expressions, sexps).
 
@@ -14,13 +15,15 @@ to do the local binding. Note that this has to occur *after* `smartparens-mode` 
 
 You can use the function `sp-use-paredit-bindings` to setup the key bindings to smartparens functions with key bindings of corresponding paredit functions. However, not all functions will get a key binding so if you wish to add the functions from smartparens that are *not* in paredit you have to bind them manually.
 
-You can use the function `sp-use-smartparens-bindings` to setup the key bindings to smartparens functions to the same values as seen in [[example configuration]].
+You can use the function `sp-use-smartparens-bindings` to setup the key bindings to smartparens functions to the same values as seen in [[example configuration]] (or after each function on the lists below, in the "comment").
 
 From commit 280 you can also use the customize options `sp-base-key-bindings` and `sp-override-key-bindings` to set up keybindings for smartparens.
 
 Each function where it makes sense comes with forward and backward version, where the backward version does the same thing as forward but in reverse direction. Therefore, if you only bind the forward version you can still access the backward version using `negative-prefix`, by default bound to `C--`, `M--` and `C-M--`. Therefore, if you have `sp-kill-sexp` on `C-M-k` then using `C-M-- C-M-k` will behave the same as calling `sp-backward-kill-sexp`.
 
 These functions mostly mirror names of the built-in emacs functions and work in roughly same way, as would be expected by most users. However, if you are experiencing "weird" or unexpected behaviour, check the built-in description with `C-h f name-of-function`, where the behaviour and accepted arguments are explained in detail.
+
+You can bring out a **list of all commands** (interactive functions) by calling `M-x sp-cheat-sheet`. This command will show the commands and example usage, without printing full documentation for each. If you wish to get the list with a full documentation and examples, use the prefix `C-u` before executing the command, that is `C-u M-x sp-cheat-sheet`.
 
 For additional tips on how to use these functions in concord, read [[tips and tricks]].
 
@@ -43,6 +46,29 @@ For example, `(sp-next-sexp 2)` would return the information about 2nd next expr
 
 > Before the redesign of `sp-get-sexp` family of functions, the return format was a simple 4-tuple `(beg-of-expr end-of-expr opening-pair closing-pair)`. If you use this in your own code, you should adapt it to the new version using `sp-get` macro to access all the sexp properties.
 
+<a name="special-prefix-commands" />
+# Special prefix commands
+
+In addition to the built-in emacs `universal-argument`, `digit-argument` and `negative-argument` (commonly bound to `C-u`, `C-<number>` and `C--`), smartparens provide additional prefix arguments of its own. These are used to further modify the behaviour of the smartparens commands. Currently, these prefix commands are available:
+
+```scheme
+sp-prefix-tag-object
+sp-prefix-pair-object
+sp-prefix-symbol-object
+sp-prefix-save-excursion
+```
+
+If you wish to pass the built-in emacs universal argument to the command, you have to supply this to the smartparens' prefix command instead. For example, having `sp-prefix-tag-object` bound to `C-c t`, you would execute `C-2 C-c t C-M-f` to give `C-M-f` the numeric prefix argument 2 and a special tag object argument.
+
+Here's a quick summary of what these commands do:
+
+* `sp-prefix-tag-object` - The next command will operate on the next SGML tag, ignoring things of any other type.
+* `sp-prefix-pair-object` - The next command will operate on the paired object (as defined by pairs on `sp-pair-list`), ignoring things of any other type.
+* `sp-prefix-symbol-object` - The next command will operate on symbols (as defined by the major-mode's syntax table), ignoring any possible structure such as pairs, SGML tags, strings etc.
+* `sp-prefix-save-excursion` - Execute the command while keeping the point fixed. This is useful to modify commands that move the point as their default behaviour, for example `sp-extract-before-sexp`.
+
+See [tips and tricks](https://github.com/Fuco1/smartparens/wiki/Tips-and-tricks#wiki-use-the-type-prefixes) for some concrete example usage.
+
 <a name="navigation-functions" />
 # Navigation functions
 
@@ -57,8 +83,8 @@ sp-up-sexp (&optional arg)              ;; C-M-e
 sp-backward-up-sexp (&optional arg)     ;; C-M-u
 sp-next-sexp (&optional arg)            ;; C-M-n
 sp-previous-sexp (&optional arg)        ;; C-M-p
-sp-beginning-of-sexp ()                 ;; C-S-a
-sp-end-of-sexp ()                       ;; C-S-d
+sp-beginning-of-sexp ()                 ;; C-S-d
+sp-end-of-sexp ()                       ;; C-S-a
 ```
 
 These functions work pretty much exactly the same as the emacs-built in versions without `sp-` prefix, but operate on all user defined strictly balanced expressions. Strictly balanced means that `|( [ ) ]` will jump to `( [ |) ]`, not `( [ ) |]` as the default `forward-sexp` would.
@@ -107,6 +133,8 @@ sp-splice-sexp-killing-around (&optional arg)       ;; C-S-<backspace>
 sp-convolute-sexp (&optional arg)                   ;; none
 sp-absorb-sexp (&optional arg)                      ;; none
 sp-emit-sexp (&optional arg)                        ;; none
+sp-extract-before-sexp (&optional arg)              ;; none
+sp-extract-after-sexp (&optional arg)               ;; none
 
 sp-split-sexp ()                                    ;; none
 sp-join-sexp (&optional arg)                        ;; none
@@ -115,6 +143,9 @@ sp-forward-slurp-sexp (&optional arg)               ;; C-<right>
 sp-forward-barf-sexp (&optional arg)                ;; C-<left>
 sp-backward-slurp-sexp (&optional arg)              ;; C-M-<left>
 sp-backward-barf-sexp (&optional arg)               ;; C-M-<right>
+
+sp-add-to-next-sexp (&optional arg)                 ;; none
+sp-add-to-previous-sexp (&optional arg)             ;; none
 
 sp-select-next-thing (&optional arg)                ;; C-M-]
 sp-select-previous-thing (&optional arg)            ;; C-[
@@ -138,12 +169,16 @@ Here's a quick summary for each manipulation function. For the complete info con
 * `sp-convolute-sexp` - Move the expressions before point in the current list before the enclosing list.
 * `sp-absorb-sexp` - Absorb the preceding expression. This is like backward slurp but also moves the expressions before point with the opening delimiter.
 * `sp-emit-sexp` - Move all the expressions preceding point except the first one in the list out of the list. This is (not strictly) inverse operation to absorb.
+* `sp-extract-before-sexp` - Move the expression following point before the enclosing list. The point moves with the expression.
+* `sp-extract-after-sexp` - Move the expression following point after the enclosing list. The point moves with the expression.
 * `sp-split-sexp` - Split the current list using the enclosing delimiters.
 * `sp-join-sexp` - Join the expressions before and after point into one.
 * `sp-forward-slurp-sexp` - Extend the current list by one balanced expression or symbol by moving the *closing* delimiter.
 * `sp-forward-barf-sexp` - Contract the current list by one balanced expression or symbol by moving the *closing* delimiter.
 * `sp-backward-slurp-sexp` - Extend the current list by one balanced expression or symbol by moving the *opening* delimiter.
 * `sp-backward-barf-sexp` - Contract the current list by one balanced expression or symbol by moving the *opening* delimiter.
+* `sp-add-to-next-sexp` - Add the expression *preceding* point to the list *following* point.
+* `sp-add-to-previous-sexp` - Add the expression *following* point to the list *preceding* point.
 * `sp-select-next-thing` - Select next balanced expression as returned by `sp-forward-sexp`. Examples of usage: Can be cleverly used with wrapping features, for example if you want to wrap next expression in additional pair of parens. It can also be used to select expressions followed by `M-w` to copy to ring but not kill.
 * `sp-select-previous-thing` - Select previous balanced expression as returned by `sp-backward-sexp`.
 * `sp-select-next-thing-exchange` - Same as `sp-select-next-thing` but execute `exchange-point-and-mark` afterwards.
