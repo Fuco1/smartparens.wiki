@@ -23,7 +23,7 @@ Smartparens is modern minor mode for Emacs that *deals with parens pairs and tri
 
 * support for pairs of any length (currently up to 10 characters), for example `"\{" "\}"` pair used in LaTeX to typeset literal braces in math mode. These are fully [[user definable and customizable|pair management]]. Pairs can have same or different strings for opening and closing part.
 * inteligent handling of closing pair. If user types `(`, `(|)` is inserted. If he then types `word)` the result is `(word)|` not `(word)|)`.
-* automatic deletion of complete pairs. With pair `("\{" "\}")`, `\{|\}` and backspace will remove both delimiters. `\{\}|` and backspace will remove the closing pair, and result in `\{|`. Hitting backspace again will remove the opening pair.
+* automatic deletion of complete pairs. With pair `("\{" "\}")`, `\{|\}` and backspace will remove both delimiters. `\{\}|` and backspace will remove the closing pair, and result in `\{|`. Hitting backspace again will remove the opening pair. You can also set it to skip over the pairs to keep the structure balanced instead (alla paredit).
 * wraps active region in defined pairs or special structured tag pairs for "tag-modes" (xml/html...). Different tags are supported, for example, languages that would use `{tag}` instead of `<tag>` or LaTeX's `\begin{} \end{}` pair. *Everything* is user definable as usual.
 * automatically escape strings if wrapped with another string. `this "string"` turns to `"this \"string\""` automaticaly.
 * [[Jumping around|Working with expressions]] the pairs (extending forward-sexp and similar functions to custom user pairs)
