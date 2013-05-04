@@ -83,8 +83,8 @@ sp-up-sexp (&optional arg)              ;; C-M-e
 sp-backward-up-sexp (&optional arg)     ;; C-M-u
 sp-next-sexp (&optional arg)            ;; C-M-n
 sp-previous-sexp (&optional arg)        ;; C-M-p
-sp-beginning-of-sexp ()                 ;; C-S-d
-sp-end-of-sexp ()                       ;; C-S-a
+sp-beginning-of-sexp (&optional arg)    ;; C-S-d
+sp-end-of-sexp (&optional arg)          ;; C-S-a
 ```
 
 These functions work pretty much exactly the same as the emacs-built in versions without `sp-` prefix, but operate on all user defined strictly balanced expressions. Strictly balanced means that `|( [ ) ]` will jump to `( [ |) ]`, not `( [ ) |]` as the default `forward-sexp` would.
@@ -93,7 +93,11 @@ These functions never signal the "Unbalanced parentheses" scan error and by defa
 
 If you want to also operate on symbols that are not wrapped, such as `(defun >name-of-fun< (arg) nil)` (leq/geq mark the symbol boundary), set `sp-navigate-consider-symbols` to `t`. Emacs built-in functions `forward-sexp` and `backward-sexp` recognize these as "expressions". If you set this option to `t`, all functions where it makes sense (that is, not unwrapping functions etc.) will consider symbols as balanced expressions. *Strings* enclosed with "" are also considerd as being one symbol. **This option is turned on by default.**
 
-Lastly, the navigation with expressions where opening and closing pair is the same is troublesome, as it is impossible to detect the beginning and end without maintaining a count in the whole buffer (where odd occurences would be opening pairs and even occurences closing pairs). **Therefore, at the moment, these are not recognized as balanced expressions**. If you have an idea for a good heuristic or a method how to implement this, please file an issue with the suggestion.
+Note: the above option will be removed in near future. You can use the special prefix commands to navigate only on paired expressions.
+
+> Lastly, the navigation with expressions where opening and closing pair is the same is troublesome, as it is impossible to detect the beginning and end without maintaining a count in the whole buffer (where odd occurences would be opening pairs and even occurences closing pairs). **Therefore, at the moment, these are not recognized as balanced expressions**. If you have an idea for a good heuristic or a method how to implement this, please file an issue with the suggestion.
+
+From commit 297, the pairs with same opening and closing delimiter are supported. There are still some problems in modes where the delimiters serve multiple purposes, like `*` in markdown (unary list item, binary emphatic text). Use the variable `sp-navigate-consider-stringlike-sexp` to set the major modes where these should be supported. `latex-mode` is added by default.
 
 Here's a quick summary for each navigation function. For the complete info consult the built-in documentation.
 
