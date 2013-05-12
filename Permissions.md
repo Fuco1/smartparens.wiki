@@ -153,6 +153,20 @@ To add this function to the {} pair post-handlers:
 (sp-local-pair 'c-mode "{" nil :post-handlers '(:add my-open-block-c-mode))
 ```
 
+Another useful hook might be to add a space after a pair if it is directly followed by a word or another pair. An example for the `()` in emacs lisp:
+
+```scheme
+(sp-local-pair 'emacs-lisp-mode "(" nil :post-handlers '(:add my-add-space-after-sexp-insertion))
+
+(defun my-add-space-after-sexp-insertion (id action _context)
+  (when (eq action 'insert)
+    (save-excursion
+      (forward-char (length (plist-get (sp-get-pair id) :close)))
+      (when (or (eq (char-syntax (following-char)) ?w)
+                (looking-at (sp--get-opening-regexp)))
+        (insert " ")))))
+```
+
 Of course, you can perform tasks of any complexity in these hooks, but it's a good idea to keep them as simple as possible so the "editing flow" won't be disrupted (e.g.: connecting to wikipedia and fetching 100 pages in a post-handler is *not* a good idea :)).
 
 <a name="hooks-for-wrapping-actions" />
