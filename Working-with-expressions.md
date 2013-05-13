@@ -143,6 +143,9 @@ sp-extract-after-sexp (&optional arg)               ;; none
 sp-split-sexp ()                                    ;; none
 sp-join-sexp (&optional arg)                        ;; none
 
+sp-rewrap-sexp (&optional arg)                      ;; none
+sp-swap-enclosing-sexp (&optional arg)              ;; none
+
 sp-forward-slurp-sexp (&optional arg)               ;; C-<right>
 sp-forward-barf-sexp (&optional arg)                ;; C-<left>
 sp-backward-slurp-sexp (&optional arg)              ;; C-M-<left>
@@ -177,6 +180,8 @@ Here's a quick summary for each manipulation function. For the complete info con
 * `sp-extract-after-sexp` - Move the expression following point after the enclosing list. The point moves with the expression.
 * `sp-split-sexp` - Split the current list using the enclosing delimiters.
 * `sp-join-sexp` - Join the expressions before and after point into one.
+* `sp-rewrap-sexp` - Rewrap the current enclosing list with a new pair.
+* `sp-swap-enclosing-sexp` - Swap the enclosing delimiters between this and parent lists.
 * `sp-forward-slurp-sexp` - Extend the current list by one balanced expression or symbol by moving the *closing* delimiter.
 * `sp-forward-barf-sexp` - Contract the current list by one balanced expression or symbol by moving the *closing* delimiter.
 * `sp-backward-slurp-sexp` - Extend the current list by one balanced expression or symbol by moving the *opening* delimiter.
