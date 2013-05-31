@@ -1,11 +1,11 @@
-> **Note:** Prior to commit 167 a completely different management interface was used. If you run a legacy version of spartmarens, we urge you to update to the most recent version. If for any reason you wish to continue using the old version, the old documentation is available [[here|Wrapping 167]].
+> **Note:** Prior to commit 167 a completely different management interface was used. If you run a legacy version of smartparens, we urge you to update to the most recent version. If for any reason you wish to continue using the old version, the old documentation is available [[here|Wrapping 167]].
 
 1. [Repeated wrapping](#repeated-wrapping)
 2. [Wrapping with tags](#wrapping-with-tags)
 
 If you select a region and start typing any of the pairs, the active region will be wrapped with the pair. For multi-character pairs, a special insertion mode is entered, where point jumps to the beginning of the region. If you insert a complete pair, the region is wrapped and point returns to the original position.
 
-If you insert a character that can't possibly complete a pair, the wrapping is cancelled, the point returns to the original position and the typed text is inserted. If you use `delete-selection-mode` or `cua-delete-selection`, the content of the region is removed first.
+If you insert a character that can't possibly complete a pair, the wrapping is canceled, the point returns to the original position and the typed text is inserted. If you use `delete-selection-mode` or `cua-delete-selection`, the content of the region is removed first.
 
 At any time in the insertion mode you can use `C-g` to cancel the insertion. In this case, both the opening and closing pairs are removed and the point returns to the original position. The region is not deleted even if some "delete-selection" mode is active.
 
@@ -16,7 +16,7 @@ You can use functions `sp-select-next-thing` and `sp-select-previous-thing` to a
 <a name="repeated-wrapping" />
 # Repeated wrapping
 
-After wraping a region and immediately afterward inserting another *basic* pair (that is, defined by `sp-pair`), it is often desired to apply this pair as another wrap around the just wrapped region. Imagine, in LaTeX mode, wrapping "word" with quotes to produce <code>\`word'</code>. Now, hitting another backtick should produce double-quoted word <code>\`\`word''</code>. The same can apply to `markdown-mode` and \* character to mark italics/bold text.
+After wrapping a region and immediately afterward inserting another *basic* pair (that is, defined by `sp-pair`), it is often desired to apply this pair as another wrap around the just wrapped region. Imagine, in LaTeX mode, wrapping "word" with quotes to produce <code>\`word'</code>. Now, hitting another back-tick should produce double-quoted word <code>\`\`word''</code>. The same can apply to `markdown-mode` and \* character to mark italics/bold text.
 
 You can set variable `sp-wrap-repeat-last` to "No repeat", "Repeat only if same", "Re-wrap region with any pair". Read the built-in description for more info. By default, wrap is only repeated if you use the same pair as the last wrapping.
 
