@@ -1,11 +1,11 @@
-> **Note:** Prior to commit 167 a completely different management interface was used. If you run a legacy version of spartmarens, we urge you to update to the most recent version. If for any reason you wish to continue using the old version, the old documentation is available [[here|Pair management 167]].
+> **Note:** Prior to commit 167 a completely different management interface was used. If you run a legacy version of smartparens, we urge you to update to the most recent version. If for any reason you wish to continue using the old version, the old documentation is available [[here|Pair management 167]].
 
 1. [Adding pairs](#adding-pairs)
 2. [Removing pairs](#removing-pairs)
 3. [Default pairs](#default-pairs)
 4. [Local pair definitions](#local-pair-definitions)
 
-**Note:** Starting with commit 167, a new pair management interface was implemented. If you are interested in the developement process, you can read the discussion [here](https://github.com/Fuco1/smartparens/issues/31).
+**Note:** Starting with commit 167, a new pair management interface was implemented. If you are interested in the development process, you can read the discussion [here](https://github.com/Fuco1/smartparens/issues/31).
 
 <a name="adding-pairs" />
 # Adding pairs
@@ -13,14 +13,14 @@
 To define new pair, you use the `sp-pair` function. Example:
 
 ```scheme
-(sp-pair "\{" "\}") ;; latex literal brackes (included by default)
+(sp-pair "\{" "\}") ;; latex literal brackets (included by default)
 (sp-pair "<#" "#>")
 (sp-pair "$" "$")   ;; latex inline math mode. Pairs can have same opening and closing string
 ```
 
 Pairs defined by this function are used both for wrapping and auto insertion. However, you can disable certain pairs for auto insertion and only have them for wrapping, or other way. This is achieved by setting the pair's [[permissions]] to allow or disable certain operations in certain contexts.
 
-Pairs have to be **prefix-free**, that means no opening pair should be a prefix of some other pair. This is reasonable and in fact necessary for correct function. For example, with autoinsertion of pair `"("  ")"` and pair `"(/"  "/)"` (which has as a prefix the one paren version), the program wouldn't know you might want to insert the longer version and simply inserts `(|)`. This can techincally be fixed with "look-ahead" and then backward alteration of input text, but it will be confusing and probably not very useful anyway. If such functionality will ever get implemented, it will be disabled by default.
+Pairs have to be **prefix-free**, that means no opening pair should be a prefix of some other pair. This is reasonable and in fact necessary for correct function. For example, with auto insertion of pair `"("  ")"` and pair `"(/"  "/)"` (which has as a prefix the one paren version), the program wouldn't know you might want to insert the longer version and simply inserts `(|)`. This can technically be fixed with "look-ahead" and then backward alteration of input text, but it will be confusing and probably not very useful anyway. If such functionality will ever get implemented, it will be disabled by default.
 
 You can also add a binding for a "wrapping" action. Smartparens will then automatically generate a function that will wrap the next expression with this pair. To do that, use the `:bind` argument:
 
@@ -71,7 +71,7 @@ Since some pairs are so common that virtually every user would insert them, smar
 
 Sometimes, a globally defined pair is not appropriate for certain major modes. You can redefine globally defined pairs to have different definition in specific major modes. For example, globally defined pair \`\` is used in `markdown-mode` to insert inline code. However, `emacs-lisp-mode` uses \`' for links in comments and in `LaTeX-mode` this pair is used for quotes. Since they share the opening sequence (the "trigger"), it's impossible to have both defined globally at the same time. Therefore, it is desired to redefine this global pair to this new value locally.
 
-That is accompilshed by using this function:
+That is accomplished by using this function:
 
 ```scheme
 (sp-local-pair 'emacs-lisp-mode "`" "'") ;; adds `' as a local pair in emacs-lisp-mode
@@ -81,7 +81,7 @@ If a global pair with the same trigger does not exist, this pair is defined loca
 
 Instead of one mode, you can also specify a list to handle multiple modes at the same time (for example `'(emacs-lisp-mode LaTeX-mode)`).
 
-Local pairs can be removed by caling `sp-local-pair` with optional keyword argument `:actions` with value `:rem`:
+Local pairs can be removed by calling `sp-local-pair` with optional keyword argument `:actions` with value `:rem`:
 
 ```scheme
 (sp-local-pair LaTeX-mode "`" nil :actions :rem)
