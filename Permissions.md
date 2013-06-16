@@ -1,7 +1,7 @@
 1. [List property inheritance](#list-property-inheritance)
 2. [Actions](#actions)
 3. [Filters](#filters)
-4. [Pre and post insertion hooks](#pre-and-post-insertion-hooks)
+4. [Pre and post action hooks](#pre-and-post-action-hooks)
     1. [Hooks for wrapping actions](#hooks-for-wrapping-actions)
 
 All the permissions setting is done using the two functions: `sp-pair` for setting global pair properties and `sp-local-pair` for setting local pair properties.
@@ -100,9 +100,20 @@ To specify the filter lists for the pair, you use the arguments `:when` and `:un
 
 The built-in predicates are:
 
-* sp-in-string-p - return t if point is inside a string, nil otherwise
-* sp-in-code-p - return t if point is inside code, nil otherwise
-* sp-point-after-word-p - return t if point is after a word character, nil otherwise. This predicate is only tested if the action is `'insert`.
+* sp-in-string-p - non-nil if point is inside a string
+* sp-in-code-p - non-nil if point is inside code
+* sp-in-math-p - non-nil if point is inside a LaTeX math block
+* sp-point-in-empty-line-p - non-nil if point is on an empty line (line filled only with whitespace)
+
+Following predicates are only tested for the `insert` action:
+
+* sp-point-before-eol-p - non-nil if point is before whitespace followed by newline
+* sp-point-after-bol-p - non-nil if point is after beginning of line followed by optional whitespace
+* sp-point-at-bol-p - non-nil if point is exactly at the beginning of line
+* sp-point-before-symbol-p - non-nil if point is before symbol
+* sp-point-before-word-p - non-nil if point is before word, where word is either `w` or `_` syntax class
+* sp-point-after-word-p - non nil if point is after word
+* sp-point-before-same-p - non-nil if point is before an opening pair same as the currently inserted one
 
 You can supply any number of your own predicates. These predicates should accept three arguments:
 
@@ -122,8 +133,8 @@ predicate is only tested on \"insert\" action."
       (looking-back "\\sw\\|\\s_"))))
 ```
 
-<a name="pre-and-post-insertion-hooks" />
-# Pre and post insertion hooks
+<a name="pre-and-post-action-hooks" />
+# Pre and post action hooks
 
 Each pair has with it associated two lists of functions that are executed before and after an action is performed with this pair. These lists are:
 
@@ -131,6 +142,20 @@ Each pair has with it associated two lists of functions that are executed before
 * post-handlers - functions that run *after* the action is executed.
 
 These lists are specified by using argument `:pre-handlers` and `:post-handlers` respectivelly.
+
+These actions are supported:
+* insert - run in `sp-insert-pair` before/after closing delimiter is inserted
+* wrap - run after region is wrapped with a pair
+* slurp-forward - run in forward-slurp before/after the closing delimiter is moved
+* slurp-backward - same, but for backward slurp
+* barf-forward - run in forward-barf before the closing delimiter is moved
+* barf-backward - same, but for backward barf.
+
+You should always test for the type of action in your hooks, and only do the action when apropriate. One can either create one callback with a "dispatch table" that then calls the relevant code, or supply many smaller functions that each test the action separately.
+
+Each handler should be either a lambda or a symbol referring to a named function.
+
+You can also provide a special form `(function conditions...)` as a handler. The condition can be either a name of command or a string describing an event (in the format of `single-key-description`). If the last command or the event matches any on the conditions, the hook will be executed. This means these hooks are run not after the insertion, but after the *next* command is executed. **This handler is only executed after a command following an insertion action.**
 
 With these handlers (or hooks, using standard emacs terminology) you can perform various actions after the autoinsertions or wrappings. For example, a simple function might be used to automatically add newlines and position the point inside a {} block in `c-mode`:
 
