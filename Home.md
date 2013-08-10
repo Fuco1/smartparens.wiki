@@ -60,7 +60,8 @@ The process of installing smartparens is as simple as calling `package-install`.
 Here's a list of features smartparens provide, complete with detailed explanation on how to fine-tune it to your very own taste.
 
 * [[Pair management]]. How do add and remove pairs, how to overload global pairs locally.
-* [[Permissions]]. How to set permissions for each pair, to restrict in which modes and which contexts it is permitted to automatically insert the closing pair or wrap the active region. Also set up post insertion hooks to perform custom operations after smartparens actions.
+* [[Permissions]]. How to set permissions for each pair, to restrict in which modes and which contexts it is permitted to automatically insert the closing pair or wrap the active region.
+* [Action hooks](https://github.com/Fuco1/smartparens/wiki/Permissions#pre-and-post-action-hooks). How to set up hooks to perform custom operations before or after smartparens actions.
 * [[Wrapping]]. Automatically wrap active regions with pairs or structured tags (for example html tags). Learn how to add or remove tags and how you can customize wrapping to fit your needs.
 * [[Automatic escaping]]. Were you ever annoyed by quote escaping in strings? Well, no more! Learn how you can let smartparens do the boring for you.
 * [[Navigation|Working with expressions]]. Navigating balanced expressions is a powerful way to move around in buffers and edit code. Learn how you can quickly jump back and forth around the paired expressions.
