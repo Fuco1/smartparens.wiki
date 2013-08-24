@@ -11,6 +11,8 @@ In each section about specific group of commands we will list the paredit functi
 
 All the smartparens functions work with all the user-defined pairs too, not just the built-in `()`, `[]`, `{}` and `""`. However, currently the pairs with the same opening and closing pair (with the exception of string delimiters) are not recognized. That means that `\{\}` works as balanced pair delimiter but `$$` does not. The reasons are described in [[navigation functions|Working with expressions]].
 
+Note: from commit ~297, support for "string" pairs is also added as an experimental feature (string pairs are pairs were opening and closing delimiter is the same, like `$$` in LaTeX). To make smartparens recognize these pairs, you need to enable this feature for the given major mode by customizing `sp-navigate-consider-stringlike-sexp`.
+
 Only the commands bound by default in paredit are listed. There are some other commands not bound that also have SP counterparts. You can find the complete list of SP commands in [[working with expressions]]. If I didn't miss anything, all the unlisted paredit functions are replicated and enhanced much in the same spirit (accept numeric arguments, special arguments, type objects etc.)
 
 <a name="random-differences" />
@@ -18,7 +20,7 @@ Only the commands bound by default in paredit are listed. There are some other c
 
 In general, smartparens is much less strict about the "balancedness" of the buffer and it usually allows you to delete whatever you please. However, there are settings you can change to have it behave more like paredit.
 
-* In smartparens, by default when you try to delete a delimiter it will be deleted, not skipped over like with paredit. You can change this behaviour by binding `sp-delete-char`, `sp-kill-symbol` and their backward variants to whatever keys you normally use for this purpose. Since revision 446 you can enable global minor mode `smartparens-strict-mode` to automatically remap these commands. *Note: to fall back to the regular behaviour SP uses C-0 (zero) prefix, not C-u prefix like paredit!*
+* In smartparens, by default when you try to delete a delimiter it will be deleted, not skipped over like with paredit. You can change this behaviour by binding `sp-delete-char`, `sp-kill-symbol` and their backward variants to whatever keys you normally use for this purpose. Since revision 446 you can enable minor mode `smartparens-strict-mode` to automatically remap these commands (`SP` in the modeline changes to `SP/s` if strict mode is on). *Note: to fall back to the regular behaviour SP uses C-0 (zero) prefix, not C-u prefix like paredit!*
 * Check the variables `sp-autoinsert-if-followed-by-same` and `sp-autoinsert-if-followed-by-word` and their customize options. Pick whatever mode you prefer. This is a global setting.
 * SP doesn't bind `)` key to the "jump out of sexp" command, instead it just inserts the `)` into the buffer. Same for `]`, `}` etc. You can bind `sp-up-sexp` there if you want. Also read the description of this function for more info.
 * The `C-k` command that kills the line really kills the line in SP. In paredit, it tries to kill the next balanced expression, or kill the line in a way that won't break the balance. If you want, you can bind `sp-kill-sexp` to `C-k`. Personally, I like to have both versions and I bind `sp-kill-sexp` to `C-M-k`. Check the docs for `sp-kill-sexp`, it has *many* modes of operation.

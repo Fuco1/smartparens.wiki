@@ -97,7 +97,7 @@ Note: the above option will be removed in near future. You can use the special p
 
 > Lastly, the navigation with expressions where opening and closing pair is the same is troublesome, as it is impossible to detect the beginning and end without maintaining a count in the whole buffer (where odd occurences would be opening pairs and even occurences closing pairs). **Therefore, at the moment, these are not recognized as balanced expressions**. If you have an idea for a good heuristic or a method how to implement this, please file an issue with the suggestion.
 
-From commit 297, the pairs with same opening and closing delimiter are supported. There are still some problems in modes where the delimiters serve multiple purposes, like `*` in markdown (unary list item, binary emphatic text). Use the variable `sp-navigate-consider-stringlike-sexp` to set the major modes where these should be supported. `latex-mode` is added by default.
+From commit 297, the pairs with same opening and closing delimiter are supported. There are still some problems in modes where the delimiters serve multiple purposes, like `*` in markdown (unary list item, binary emphatic text). Use the variable `sp-navigate-consider-stringlike-sexp` to set the major modes where these should be supported. `latex-mode` is added by default. If you find any inconsistencies or general weirdness in major mode you use, please file an issue on our GitHub project page. Smartparens comes with tons of hooks and customizations that can fix most of the minor issues easily (and also most of the major issues after a bit of work :).
 
 Here's a quick summary for each navigation function. For the complete info consult the built-in documentation.
 
