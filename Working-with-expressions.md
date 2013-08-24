@@ -129,6 +129,8 @@ sp-backward-copy-sexp (&optional arg)               ;; C-- C-M-w
 sp-unwrap-sexp (&optional arg)                      ;; M-<delete>
 sp-backward-unwrap-sexp (&optional arg)             ;; M-<backspace>
 
+sp-transpose-sexp                                   ;; C-M-t
+
 sp-splice-sexp (&optional arg)                      ;; M-D
 sp-splice-sexp-killing-forward (&optional arg)      ;; C-M-<delete>
 sp-splice-sexp-killing-backward (&optional arg)     ;; C-M-<backspace>
@@ -140,7 +142,7 @@ sp-emit-sexp (&optional arg)                        ;; none
 sp-extract-before-sexp (&optional arg)              ;; none
 sp-extract-after-sexp (&optional arg)               ;; none
 
-sp-split-sexp ()                                    ;; none
+sp-split-sexp (arg)                                 ;; none
 sp-join-sexp (&optional arg)                        ;; none
 
 sp-rewrap-sexp (&optional arg)                      ;; none
@@ -169,6 +171,7 @@ Here's a quick summary for each manipulation function. For the complete info con
 * `sp-backward-copy-sexp` - Copy the *previous* balanced expression.
 * `sp-unwrap-sexp` - Remove the wrapping pair from the *following* expression. Following expression is one returned by `sp-forward-sexp`.
 * `sp-backward-unwrap-sexp` - Remove the wrapping pair from the *previous* expression. Previous expression is one returned by `sp-backward-sexp`.
+* `sp-transpose-sexp` - Transpose the adjacent balanced expressions.
 * `sp-splice-sexp` - Remove the wrapping pair from *this* expression. With arg, do this on Nth enclosing expression as if first navigated with `sp-up-sexp`.
 * `sp-splice-sexp-killing-forward` -  Remove the wrapping pair from *this* expression and kill everything from the end of expression before `(point)` to end of this expression.
 * `sp-splice-sexp-killing-backward` -  Remove the wrapping pair from *this* expression and kill everything from the beginning of this expression to beginning of expression after `(point)`.
