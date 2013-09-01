@@ -22,7 +22,7 @@ Pairs defined by this function are used both for wrapping and auto insertion. Ho
 
 Pairs have to be **prefix-free**, that means no opening pair should be a prefix of some other pair. This is reasonable and in fact necessary for correct function. For example, with auto insertion of pair `"("  ")"` and pair `"(/"  "/)"` (which has as a prefix the one paren version), the program wouldn't know you might want to insert the longer version and simply inserts `(|)`. This can technically be fixed with "look-ahead" and then backward alteration of input text, but it will be confusing and probably not very useful anyway. If such functionality will ever get implemented, it will be disabled by default.
 
-You can also add a binding for a "wrapping" action. Smartparens will then automatically generate a function that will wrap the next expression with this pair. To do that, use the `:bind` argument:
+You can also add a binding for a "wrapping" action. Smartparens will then automatically generate a function that will wrap the next expression with this pair. It accepts the same prefix arguments as `sp-select-next-thing`. In addition, if a region is already active, it will wrap this region\*. To do that, use the `:bind` argument:
 
 ```scheme
 (sp-pair "(" ")" :bind "C-(")
@@ -33,6 +33,8 @@ You can also add a binding for a "wrapping" action. Smartparens will then automa
 ```
 
 It is generally better to add these bindings only to certain major modes where you wish you use this functionality instead of binding them globally. See the section about [local pair definitions](#local-pair-definitions).
+
+\* **Note**: this is useful in combination with evil visual selection mode, since with regular emacs, smartparens wraps the active regions automatically when you press the delimiter.
 
 <a name="removing-pairs" />
 # Removing pairs
