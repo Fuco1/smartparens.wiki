@@ -192,6 +192,19 @@ Another useful hook might be to add a space after a pair if it is directly follo
         (insert " ")))))
 ```
 
+Finally, an example of a special delayed action form. This will run the `my-create-newline-and-enter-sexp` function after you've inserted `{}` pair and immediately after hit `RET`.
+
+```scheme
+(sp-local-pair 'c++-mode "{" nil :post-handlers '((my-create-newline-and-enter-sexp "RET")))
+
+(defun my-create-newline-and-enter-sexp (&rest _ignored)
+  "Open a new brace or bracket expression, with relevant newlines and indent. "
+  (newline)
+  (indent-according-to-mode)
+  (forward-line -1)
+  (indent-according-to-mode))
+```
+
 Of course, you can perform tasks of any complexity in these hooks, but it's a good idea to keep them as simple as possible so the "editing flow" won't be disrupted (e.g.: connecting to wikipedia and fetching 100 pages in a post-handler is *not* a good idea :)).
 
 <a name="hooks-for-wrapping-actions" />
