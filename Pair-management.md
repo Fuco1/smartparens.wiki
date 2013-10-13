@@ -40,7 +40,7 @@ You can also add a binding for "insert" action. This is done the exact same way 
 (sp-local-pair 'LaTeX-mode "\\left(" "\\right)" :insert "C-b l" :trigger "\\l(")
 ```
 
-This will make smartparens insert `\left(|\right)` when you type `\l(` or hit `C-b l` (where `|` is the point).
+This will make smartparens insert `\left(|\right)` when you type `\l(` or hit `C-b l` (where `|` is the point). Typing out the entire opening delimiter `\left(` will also work.
 
 **Note**: many such commands for LaTeX are provided in configuration file `smartparens-latex.el`. Check it out!
 
