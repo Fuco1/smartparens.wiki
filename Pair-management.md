@@ -32,7 +32,7 @@ You can add a binding for a "wrapping" action. Smartparens will then automatical
 ;; becomes (|foobar)
 ```
 
-**Note**: this is useful in combination with evil visual selection mode, since with regular emacs, smartparens wraps the active regions automatically when you press the delimiter.
+**\* Note**: this is useful in combination with evil visual selection mode, since with regular emacs, smartparens wraps the active regions automatically when you press the delimiter.
 
 You can also add a binding for "insert" action. This is done the exact same way as for wrapping, but the keyword is `:insert`. Calling this will simply insert the pair in the buffer. This is useful if you want to insert the pair with a modifier hotkey. To simply provide a shorter trigger you can type, you can specify a `:trigger` keyword.
 
