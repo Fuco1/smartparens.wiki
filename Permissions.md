@@ -169,12 +169,22 @@ These lists are specified by using argument `:pre-handlers` and `:post-handlers`
 These actions are supported:
 * insert - run in `sp-insert-pair` before/after closing delimiter is inserted
 * wrap - run after region is wrapped with a pair
+
+Additionally, actions after various navigation or sexp manipulation commands are added to allow users to do some additional formatting. These actions trigger both for `:pre-handlers` and `:post-handlers`
+
 * slurp-forward - run in forward-slurp before/after the closing delimiter is moved
 * slurp-backward - same, but for backward slurp
 * barf-forward - run in forward-barf before the closing delimiter is moved
 * barf-backward - same, but for backward barf.
 
-You should always test for the type of action in your hooks, and only do the action when apropriate. One can either create one callback with a "dispatch table" that then calls the relevant code, or supply many smaller functions that each test the action separately.
+These actions only run in `:post-handlers`:
+
+* beginning-of-sexp - run after `sp-beginning-of-sexp`
+* end-of-sexp - run after `sp-end-of-sexp`
+* indent-adjust-sexp - run after `sp-indent-adjust-sexp`
+* dedent-adjust-sexp - run after `sp-dedent-adjust-sexp`
+
+You should always test for the type of action in your hooks, and only run the code when apropriate. One can either create one callback with a "dispatch table" that then calls the relevant code, or supply many smaller functions that each test the action separately.
 
 Each handler should be either a lambda or a symbol referring to a named function.
 
