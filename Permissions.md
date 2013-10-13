@@ -1,7 +1,8 @@
 1. [List property inheritance](#list-property-inheritance)
 2. [Actions](#actions)
 3. [Filters](#filters)
-4. [Pre and post action hooks](#pre-and-post-action-hooks)
+4. [Delayed insertion](#delayed-insertion)
+5. [Pre and post action hooks](#pre-and-post-action-hooks)
     1. [Hooks for wrapping actions](#hooks-for-wrapping-actions)
 
 All the permissions setting is done using the two functions: `sp-pair` for setting global pair properties and `sp-local-pair` for setting local pair properties.
@@ -44,8 +45,9 @@ Each pair has with it associated a list of actions that it can perform. The supp
 
 * insert - autoinsert the closing pair when opening pair is typed.
 * wrap - wrap an active region with this pair if its opening delimiter is typed while region is active.
+* autoskip - if the point is before the closing delimiter and you start typing it, smartparens will skip over it in order to not create unbalanced expression. However, this is also controlled by various other settings, see `M-x customize-group RET smartparens RET`, and search for `autoskip`. Setting `autoskip` action will only tell smartparens it is *possible* (not necessary) to do the skipping. Therefore, to completely disable autoskip for a pair, you should remove this action.
 
-Both of these actions are enabled for each pair by default. If you want to only use pair for a subset of actions, you can specify the explicit actions set by using the keyword argument (just argument from now on) `:actions`:
+All of these actions are enabled for each pair by default. If you want to only use pair for a subset of actions, you can specify the explicit actions set by using the keyword argument (just argument from now on) `:actions`:
 
 ```scheme
 (sp-pair "'" "'" :actions '(wrap))          ;; only use '' pair for wrapping
@@ -58,7 +60,7 @@ To disable some action only in a specific major mode, you add the local property
 ```scheme
 (sp-local-pair 'emacs-lisp-mode "'" nil :actions nil)           ;; no '' pair in emacs-lisp-mode
 (sp-local-pair 'markdown-mode "`" nil :actions '(insert))       ;; only use ` for auto insertion in markdown-mode
-(sp-local-pair 'latex-mode "\\"" nil :actions '(:rem insert))   ;; do not use " for insert action but use it for any other action
+(sp-local-pair 'latex-mode "\\"" nil :actions '(:rem insert))   ;; do not use \" for insert action but use it for any other action
 ```
 
 **Note:** you have to specify *some* value for the 3rd argument (closing delimiter) in `sp-local-pair`. If you specify nil, the old value is preserved. If you specify a string, this will [[locally override|Pair management]] the definiton of the closing pair.
@@ -132,6 +134,27 @@ predicate is only tested on \"insert\" action."
       (backward-char 1)
       (looking-back "\\sw\\|\\s_"))))
 ```
+
+<a name="delayed-insertion" />
+# Delayed insertion
+
+When using pairs not made of punctuation but of words, such as Ruby's `def` and `end` pair, we usually don't want to expand `def` in `indefinable`. To solve this issue, we can setup a "delayed insertion". This will tell smartparens to wait and not insert the closing pair right away, but see what the next action might be. Usually, when it is a `SPC` or `RET` character, we want to pair, otherwise we don't.
+
+Setting up delayed insertion is very simple. Instead of the usual list of predicates, you set the `:when` filter to a *list* of "triggers" that will be tested after the next command is run (next command means next interactive function in emacs). While you can add this special form to a list of regular tests, if a list is present in the `:when` argument, it will always take precedence.
+
+Here's a shortened example from `smartparens-ruby.el`:
+
+```scheme
+(sp-local-pair 'ruby-mode "def" "end"
+               :when '(("SPC" "RET" "<evil-ret>"))
+               )
+```
+
+This will set up a delayed insertion and insert the closing pair only if the *next* action was invoked by `SPC`, `RET` or `<evil-ret>` key. In addition to key codes, you can supply any number of names of the commands (such as `'newline`) or regular `:when` predicates.
+
+The predicates on `:unless` list are still considered and if they fail the delayed insertion is not set up.
+
+Make sure to also read the built-in function documentation for `sp-pair` inside emacs by invoking `C-h f sp-pair RET`.
 
 <a name="pre-and-post-action-hooks" />
 # Pre and post action hooks
