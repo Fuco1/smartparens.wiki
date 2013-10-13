@@ -66,6 +66,7 @@ Here's a list of features smartparens provide, complete with detailed explanatio
 * [[Automatic escaping]]. Were you ever annoyed by quote escaping in strings? Well, no more! Learn how you can let smartparens do the boring for you.
 * [[Navigation|Working with expressions]]. Navigating balanced expressions is a powerful way to move around in buffers and edit code. Learn how you can quickly jump back and forth around the paired expressions.
 * [[Expression manipulation|Working with expressions]]. Extend, contract, split, splice, wrap, unwrap and much more! How to quickly transform your elisp (or any other!) code with powerful manipulation functions.
+* [[Hybrid S-expressions]]. Sometimes, S-expressions just aren't going to cut it. Learn how to edit (not only) "line based" languages (C, Java, C#,...) in a way that helps you to keep the delimiters balanced.
 * [[Show smartparens mode]]. Do you want to see where a pair starts and where it ends? Turn on the `show-smartparens-mode` and let smartparens highlight the pairs.
 * [[User interface]]. Smartparens provide a few user-interface features, like highlighting currently "active" region between pair delimiters and during wrapping. If the defaults doesn't fit your color scheme, read this section and learn how to customize it.
 
