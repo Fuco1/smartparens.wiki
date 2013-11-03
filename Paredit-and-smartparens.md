@@ -40,6 +40,8 @@ Work basically the same way, skipping over the delimiter to keep the structure b
 
 `paredit-kill` operates on "line" basis, or always tries to kill as much as possible. This is roughly equivalent to calling `sp-kill-sexp` with prefix `C-u`. By default, `sp-kill-sexp` only kills the next balanced expression after point. `sp-kill-sexp` also accepts numeric prefix arguments.
 
+The function `sp-kill-hybrid-sexp` is a reimplementation of `paredit-kill`, so you can safely use that instead of `kill-line`. If `smartparens-strict-mode` is on, this is remapped automatically. Note however, that it also does other things (see the customization options)
+
     paredit-forward-kill-word   =   sp-kill-symbol
 
 `sp-kill-symbol` kills the entire symbol, not the words. A word variant might be implemented later.
