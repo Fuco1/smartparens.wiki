@@ -75,7 +75,7 @@ See [tips and tricks](https://github.com/Fuco1/smartparens/wiki/Tips-and-tricks#
 <a name="decorators" />
 # Decorators
 
-Sometimes it is useful to restrict the navigation and manipulation functions (listed below) to specific pairs or object types. For example, In a `C++` file it is very useful to have a version of `sp-down-sexp` that only operates on the `{ }` pair, so you can quickly navigate the code blocks. Imagine the following example (taken from [issue #209](https://github.com/Fuco1/smartparens/issues/209))
+Sometimes it is useful to restrict the navigation and manipulation functions (listed below) to specific pairs or object types. For example, in a `C++` file it is very useful to have a version of `sp-down-sexp` that only operates on the `{ }` pair, so you can quickly navigate the code blocks. Imagine the following example (taken from [issue #209](https://github.com/Fuco1/smartparens/issues/209))
 
 ```c
 int
@@ -115,17 +115,17 @@ The function `sp-restrict-to-pairs` (and its interactive sibling `sp-restrict-to
 
 We will explain the working on examples, you can read the documentation inside emacs by invoking `C-h f sp-restrict-to-pairs RET`.
 
-To call `sp-down-sexp` from elisp restricted on `{` pair, we can do:
+To call `sp-down-sexp` from elisp restricted to `{` pair, we can do:
 
 ```scheme
 (defun sp-pair-curly-down-sexp (&optional arg)
   (interactive "P")
-  (sp-scope-to-pairs "{" 'sp-down-sexp))
+  (sp-restrict-to-pairs "{" 'sp-down-sexp))
 ```
 
-To restrict it on more than one pair, we can supply a list of pairs: `(sp-scope-to-pairs '("(" "{") 'sp-down-sexp)`.
+To restrict it to more than one pair, we can supply a list of pairs: `(sp-restrict-to-pairs '("(" "{") 'sp-down-sexp)`.
 
-Often it is needless to give a name to this restricted function, and so we provide a function that will generate a lambda you can simply bind to a key and forget about it. To use the same restriction on `sp-down-sexp` as above bound to key `C-{` we can do:
+Often it is needless to give a name to this restricted function, and so we provide a function that will generate a lambda you can simply bind to a key and forget about it. To use the same restriction on `sp-down-sexp` as above bound to key `M-{` we can do:
 
 ```scheme
 (define-key c++-mode-map (kbd "M-{") (sp-restrict-to-pairs-interactive "{" 'sp-down-sexp))
@@ -158,8 +158,8 @@ As explained above, the restriction functions can be composed. To restrict a fun
 
 ```scheme
 (define-key c++-mode-map (kbd "C-M->") (sp-restrict-to-object-interactive
-                                      'sp-prefix-pair-object
-                                      (sp-restrict-to-pairs-interactive "{" 'sp-forward-sexp)))
+                                        'sp-prefix-pair-object
+                                        (sp-restrict-to-pairs-interactive "{" 'sp-forward-sexp)))
 ```
 
 This function will only operate on `{ }` pair and no other pair or object type (in particular it will skip over symbols or strings).
