@@ -75,16 +75,20 @@ See [tips and tricks](https://github.com/Fuco1/smartparens/wiki/Tips-and-tricks#
 List of navigation functions:
 
 ```scheme
-sp-forward-sexp (&optional arg)         ;; C-M-f
-sp-backward-sexp (&optional arg)        ;; C-M-b
-sp-down-sexp (&optional arg)            ;; C-M-d
-sp-backward-down-sexp (&optional arg)   ;; C-M-a
-sp-up-sexp (&optional arg)              ;; C-M-e
-sp-backward-up-sexp (&optional arg)     ;; C-M-u
-sp-next-sexp (&optional arg)            ;; C-M-n
-sp-previous-sexp (&optional arg)        ;; C-M-p
-sp-beginning-of-sexp (&optional arg)    ;; C-S-d
-sp-end-of-sexp (&optional arg)          ;; C-S-a
+sp-forward-sexp (&optional arg)                 ;; C-M-f
+sp-backward-sexp (&optional arg)                ;; C-M-b
+sp-down-sexp (&optional arg)                    ;; C-M-d
+sp-backward-down-sexp (&optional arg)           ;; C-M-a
+sp-up-sexp (&optional arg)                      ;; C-M-e
+sp-backward-up-sexp (&optional arg)             ;; C-M-u
+sp-next-sexp (&optional arg)                    ;; C-M-n
+sp-previous-sexp (&optional arg)                ;; C-M-p
+sp-beginning-of-sexp (&optional arg)            ;; C-S-d
+sp-end-of-sexp (&optional arg)                  ;; C-S-a
+sp-beginning-of-next-sexp (&optional arg)       ;; none
+sp-beginning-of-previous-sexp (&optional arg)   ;; none
+sp-end-of-next-sexp (&optional arg)             ;; none
+sp-end-of-previous-sexp (&optional arg)         ;; none
 ```
 
 These functions work pretty much exactly the same as the emacs-built in versions without `sp-` prefix, but operate on all user defined strictly balanced expressions. Strictly balanced means that `|( [ ) ]` will jump to `( [ |) ]`, not `( [ ) |]` as the default `forward-sexp` would.
@@ -111,6 +115,10 @@ Here's a quick summary for each navigation function. For the complete info consu
 * `sp-previous-sexp` - Jump to the *end* of the previous balanced expression. If there is no previous expression on the current level, jupm one level up forward, effectively doing `sp-up-sexp`.
 * `sp-beginning-of-sexp` - Jump to the beginning of current sexp, that is after the opening delimiter.
 * `sp-end-of-sexp` - Jump to the end of current sexp, that is before the closing delimiter.
+* `sp-beginning-of-next-sexp` - Jump to the beginning of the next sexp on the same depth.
+* `sp-beginning-of-previous-sexp` - Jump to the beginning of the previous sexp on the same depth.
+* `sp-end-of-next-sexp` - Jump to the end of the next sexp on the same depth.
+* `sp-end-of-previous-sexp` - Jump to the end of the previous sexp on the same depth.
 
 <a name="manipulation-functions" />
 # Manipulation functions
