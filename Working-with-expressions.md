@@ -75,7 +75,7 @@ See [tips and tricks](https://github.com/Fuco1/smartparens/wiki/Tips-and-tricks#
 <a name="decorators" />
 # Decorators
 
-Sometimes it is useful to restrict the navigation and manipulation functions (listed below) to specific pairs or object types. For example, In a C++ file it is very useful to have a version of `sp-down-sexp` that only operates on the `{ }` pair, so you can quickly navigate the code blocks. Imagine the following example (taken from [issue #209](https://github.com/Fuco1/smartparens/issues/209))
+Sometimes it is useful to restrict the navigation and manipulation functions (listed below) to specific pairs or object types. For example, In a `C++` file it is very useful to have a version of `sp-down-sexp` that only operates on the `{ }` pair, so you can quickly navigate the code blocks. Imagine the following example (taken from [issue #209](https://github.com/Fuco1/smartparens/issues/209))
 
 ```c
 int
