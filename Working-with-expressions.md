@@ -1,7 +1,10 @@
 1. [Arguments and return values](#arguments-and-return-values)
 2. [Special prefix commands](#special-prefix-commands)
-3. [Navigation functions](#navigation-functions)
-4. [Manipulation functions](#manipulation-functions)
+3. [Decorators](#decorators)
+    1. [Restrict functions to specific pairs](#restrict-functions-to-specific-pairs)
+    2. [Restrict functions to specific objects](#restrict-functions-to-specific-objects)
+4. [Navigation functions](#navigation-functions)
+5. [Manipulation functions](#manipulation-functions)
 
 Smartparens provides multitude of functions to navigate and manipulate balanced expressions (s-expressions, sexps).
 
@@ -68,6 +71,98 @@ Here's a quick summary of what these commands do:
 * `sp-prefix-save-excursion` - Execute the command while keeping the point fixed. This is useful to modify commands that move the point as their default behaviour, for example `sp-extract-before-sexp`.
 
 See [tips and tricks](https://github.com/Fuco1/smartparens/wiki/Tips-and-tricks#wiki-use-the-type-prefixes) for some concrete example usage.
+
+<a name="decorators" />
+# Decorators
+
+Sometimes it is useful to restrict the navigation and manipulation functions (listed below) to specific pairs or object types. For example, In a C++ file it is very useful to have a version of `sp-down-sexp` that only operates on the `{ }` pair, so you can quickly navigate the code blocks. Imagine the following example (taken from [issue #209](https://github.com/Fuco1/smartparens/issues/209))
+
+```c
+int
+main(int argc, char *argv[])
+{
+  Kinetic::start(argc,argv);
+
+  if( argc > 1 )
+  {
+    for( int i=1; i<argc; i++ )
+    {
+      line=argv[i];
+      if( line=="noplot" || line=="nopause" || line=="abortOnEnd" ) continue;
+      else
+      {
+         const char * dot = strrchr((const char*) line, '.');
+      }
+    }
+  }
+}
+```
+
+If the point is before the word `Kinetic` on line 4 and we want to descend into the body of the if statement, we would need to call `sp-down-sexp` and `sp-up-sexp` three times (because it would first descend into `()` pairs), or use `sp-forward-sexp` a couple times to get before the `{` delimiter.
+
+Smartparens provides functions that can "wrap" the regular functions and let them operate only on specific subset of pairs. It follows the [Decorator pattern](http://en.wikipedia.org/wiki/Decorator_pattern), so the "decorators" are easily composable for cumulative effect.
+
+We provide two "flavours" of each function, one to be used from elisp and one that generates interactive lambdas that can be readily bound to a keybinding.
+
+In the following sections we explain each of these decorators.
+
+To see more examples and for a related discussion, you can also read the [issue #209](https://github.com/Fuco1/smartparens/issues/209) in the bug tracker.
+
+<a name="restrict-functions-to-specific-pairs" />
+## Restrict functions to specific pairs
+
+The function `sp-restrict-to-pairs` (and its interactive sibling `sp-restrict-to-pairs-interactive`) restrict a function to specific subset of defined pairs.
+
+We will explain the working on examples, you can read the documentation inside emacs by invoking `C-h f sp-restrict-to-pairs RET`.
+
+To call `sp-down-sexp` from elisp restricted on `{` pair, we can do:
+
+```scheme
+(defun sp-pair-curly-down-sexp (&optional arg)
+  (interactive "P")
+  (sp-scope-to-pairs "{" 'sp-down-sexp))
+```
+
+To restrict it on more than one pair, we can supply a list of pairs: `(sp-scope-to-pairs '("(" "{") 'sp-down-sexp)`.
+
+Often it is needless to give a name to this restricted function, and so we provide a function that will generate a lambda you can simply bind to a key and forget about it. To use the same restriction on `sp-down-sexp` as above bound to key `C-{` we can do:
+
+```scheme
+(define-key c++-mode-map (kbd "M-{") (sp-restrict-to-pairs-interactive "{" 'sp-down-sexp))
+```
+
+Then calling `M-{` would descend one level deeper in the `{ }` hierarchy.
+
+This function support multiple pairs restrictions as well.
+
+<a name="restrict-functions-to-specific-objects" />
+## Restrict functions to specific objects
+
+We can restrict functions to specific object types (or more generally, to functions with a [prefix](#special-prefix-commands) applied automatically). To do this, we use the function `sp-restrict-to-object`. Its first argument is the name of the prefix (therefore it must be a quoted symbol!) and the second argument the name of the function.
+
+For example, to restrict the `sp-forward-sexp` function to only operate on pairs (that is, not symbols or tags):
+
+```scheme
+(defun sp-pair-forward-sexp (&optional arg)
+  (interactive "P")
+  (sp-restrict-to-object 'sp-prefix-pair-object 'sp-forward-sexp))
+```
+
+To create an anonymous function and bind it to a key:
+
+```scheme
+(define-key c++-mode-map (kbd "M->") (sp-restrict-to-object-interactive 'sp-prefix-pair-object 'sp-forward-sexp))
+```
+
+As explained above, the restriction functions can be composed. To restrict a function only to a specific pair object (for example `{ }`), we can do (using the interactive example):
+
+```scheme
+(define-key c++-mode-map (kbd "C-M->") (sp-restrict-to-object-interactive
+                                      'sp-prefix-pair-object
+                                      (sp-restrict-to-pairs-interactive "{" 'sp-forward-sexp)))
+```
+
+This function will only operate on `{ }` pair and no other pair or object type (in particular it will skip over symbols or strings).
 
 <a name="navigation-functions" />
 # Navigation functions
