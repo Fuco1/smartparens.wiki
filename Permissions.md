@@ -3,7 +3,8 @@
 3. [Filters](#filters)
 4. [Delayed insertion](#delayed-insertion)
 5. [Pre and post action hooks](#pre-and-post-action-hooks)
-    1. [Hooks for wrapping actions](#hooks-for-wrapping-actions)
+    1. [Insertion specification](#insertion-specification)
+    2. [Hooks for wrapping actions](#hooks-for-wrapping-actions)
 
 All the permissions setting is done using the two functions: `sp-pair` for setting global pair properties and `sp-local-pair` for setting local pair properties.
 
@@ -186,7 +187,7 @@ These actions only run in `:post-handlers`:
 
 You should always test for the type of action in your hooks, and only run the code when apropriate. One can either create one callback with a "dispatch table" that then calls the relevant code, or supply many smaller functions that each test the action separately.
 
-Each handler should be either a lambda or a symbol referring to a named function.
+Each handler should be either a lambda, a symbol referring to a named function or an [insertion specification](#insertion-specification) (see below)
 
 You can also provide a special form `(function conditions...)` as a handler. The condition can be either a name of command or a string describing an event (in the format of `single-key-description`). If the last command or the event matches any on the conditions, the hook will be executed. This means these hooks are run not after the insertion, but after the *next* command is executed. **This handler is only executed after a command following an insertion action.**
 
@@ -239,6 +240,47 @@ Finally, an example of a special delayed action form. This will run the `my-crea
 ```
 
 Of course, you can perform tasks of any complexity in these hooks, but it's a good idea to keep them as simple as possible so the "editing flow" won't be disrupted (e.g.: connecting to wikipedia and fetching 100 pages in a post-handler is *not* a good idea :)).
+
+<a name="insertion-specification" />
+## Insertion specification
+
+Because it is very common to insert text inside a pair after this is inserted, smartparens provides a simple specification "language" you can use to make this process easier.  Let us first define the language in a semi-formal way, then we will list some examples.
+
+* character `|` means "save-excursion", that is, all actions after this character will be carried out and then the point returns here.
+* sequence `||` means the same as above, but after all the instructions are executed, `indent-according-to-mode` is called here as well.
+* a square bracket block `[...]` inserts a special directive/command. Right now, these are supported:
+    * `i` - call `indent-according-to-mode` at this point.
+* to insert special characters `|` or `[` put a backslash `\` before it. You don't need to escape `]`.
+* all other non-special chatacters are inserted literally.
+
+The specification string is actually translated into a small lisp program which is then evaluated with point inside the newly inserted pair.  Here we provide couple examples, for a more comprehensive list you can look into the test suite [here](https://github.com/Fuco1/smartparens/blob/master/tests/smartparens-test.el) (look for test `sp-test-insertion-specification-parser`).
+
+```scheme
+"ab" => (progn (insert "ab"))
+"a|b" =>
+(progn
+  (insert "a")
+  (save-excursion
+    (insert "b")))
+"||\n[i]" =>   ;; this is useful as a delayed RET action for {} pair in C-like languages
+(progn         ;; cf. my-create-newline-and-enter-sexp above
+  (save-excursion
+    (insert "\n")
+    (indent-according-to-mode))
+  (indent-according-to-mode))
+"* ||\n[i]" =>  ;; pretty-formats /**/ style comments after RET
+(progn
+  (insert "* ")
+  (save-excursion
+    (insert "\n")
+    (indent-according-to-mode))
+  (indent-according-to-mode))
+;; like so
+;; /*|*/ =>
+;; /*
+;;  * |
+;;  */
+```
 
 <a name="hooks-for-wrapping-actions" />
 ## Hooks for wrapping actions
