@@ -40,7 +40,7 @@ to your `.emacs` or `init.el`, select the two lines and execute `M-x eval-region
 <a name="configuration" />
 # Configuration
 
-Smartparens comes with sensible [[default configuration]], so most of the time you will only be adding new features and not configuring something that should already be done for you.
+Smartparens comes with sensible [[default configuration]], so most of the time you will only be adding new features and not configuring something that should already be done for you.  This default configuration is however optional and you have to explicitly load it by calling `(require 'smartparens-config)` somewhere in your initialization file.  See the link above for more information on default configuration.
 
 You should get familiar with the customize facility in emacs. Many switches and tweaks in smartparens are available through this facility. You can `M-x customize-group smartparens` to list all the available options. If you already know the name of the option, you can load the single option by `M-x customize-variable name-of-variable.` Remember that all smartparens related functions and variables start with prefix `sp-`. This will help you to filter through all the available options.
 
