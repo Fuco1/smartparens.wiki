@@ -253,6 +253,8 @@ Because it is very common to insert text inside a pair after this is inserted, s
 * to insert special characters `|` or `[` put a backslash `\` before it. You don't need to escape `]`.
 * all other non-special chatacters are inserted literally.
 
+You can use this in `:pre-handlers` and `:post-handlers` instead of a symbol specifying a function---both in the immediate and delayed hooks.
+
 The specification string is actually translated into a small lisp program which is then evaluated with point inside the newly inserted pair.  Here we provide couple examples, for a more comprehensive list you can look into the test suite [here](https://github.com/Fuco1/smartparens/blob/master/tests/smartparens-test.el) (look for test `sp-test-insertion-specification-parser`).
 
 ```scheme
@@ -280,6 +282,18 @@ The specification string is actually translated into a small lisp program which 
 ;; /*
 ;;  * |
 ;;  */
+```
+
+Here are some examples replicating some of the above handlers that use function callbacks.
+
+```scheme
+(sp-local-pair 'c++-mode "{" nil :post-handlers '((my-create-newline-and-enter-sexp "RET")))
+;; =>
+(sp-local-pair 'c++-mode "{" nil :post-handlers '(("||\n[i]" "RET")))
+
+;; insert space, remember position, insert space
+(sp-local-pair 'emacs-lisp-mode "(" nil :post-handlers '(:add " | "))
+;; so that typing `(' results into `( | )', where | is the point.
 ```
 
 <a name="hooks-for-wrapping-actions" />
