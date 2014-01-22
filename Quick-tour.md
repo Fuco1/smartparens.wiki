@@ -31,6 +31,8 @@ Then just add
 
 to your `.emacs` or `init.el`, select the two lines and execute `M-x eval-region`. Smartparens will now automatically activate in all new buffers.
 
+You should also make sure that you disable other similar packages while using smartparens.  `skeleton-mode` is known to cause incompatibilities, and other modes listed [here](https://github.com/Fuco1/smartparens/wiki#what-is-this-package-about) should also be disabled---or, if you for some reason want to use them, carefully configured to not cause problems.
+
 **Tip:** since smartparens provide lots of customizability, it might be a good idea to create a separate file for smartparens configuration. Just create a new file called for example `init-smartparens.el` and place a load clause in your `.emacs` or `init.el`
 
 ```scheme

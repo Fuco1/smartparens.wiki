@@ -43,7 +43,7 @@ If you like watching screencasts better than reading documentation, there's also
 
 Here, you can find an information about installation, all the features and example configurations.
 
-After you familiarize with smartparens, make sure to read [[tips and tricks]] to get that extra 20% of coolness out of it ;)
+After you familiarize yourself with smartparens, make sure to read [[tips and tricks]] to get that extra 20% of coolness out of it ;)
 
 <a name="are-you-casual-emacs-user?" />
 ### Are you casual emacs user?
@@ -57,7 +57,7 @@ You should also spend a minute and read about the [[compatibility issues]]. We t
 
 The process of installing smartparens is as simple as calling `package-install`. However, if you want to learn in detail what packages smartparens depend on and what settings it modifies in order to function, read the [[installation]] manual.
 
-Here's a list of features smartparens provide, complete with detailed explanation on how to fine-tune it to your very own taste.
+The [[quick tour]] lists the most basic use cases, while here follows a list of features smartparens provide, complete with detailed explanation on how to fine-tune it to your very own taste.
 
 * [[Pair management]]. How do add and remove pairs, how to overload global pairs locally.
 * [[Permissions]]. How to set permissions for each pair, to restrict in which modes and which contexts it is permitted to automatically insert the closing pair or wrap the active region.
