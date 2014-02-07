@@ -22,8 +22,8 @@ In general, smartparens is much less strict about the "balancedness" of the buff
 
 * In smartparens, by default when you try to delete a delimiter it will be deleted, not skipped over like with paredit. You can change this behaviour by binding `sp-delete-char`, `sp-kill-symbol` and their backward variants to whatever keys you normally use for this purpose. Since revision 446 you can enable minor mode `smartparens-strict-mode` to automatically remap these commands (`SP` in the modeline changes to `SP/s` if strict mode is on). *Note: to fall back to the regular behaviour SP uses C-0 (zero) prefix, not C-u prefix like paredit!*
 * Check the variables `sp-autoinsert-if-followed-by-same` and `sp-autoinsert-if-followed-by-word` and their customize options. Pick whatever mode you prefer. This is a global setting.
-* SP doesn't bind `)` key to the "jump out of sexp" command, instead it just inserts the `)` into the buffer. Same for `]`, `}` etc. You can bind `sp-up-sexp` there if you want. Also read the description of this function for more info.
-* The `C-k` command that kills the line really kills the line in SP. In paredit, it tries to kill the next balanced expression, or kill the line in a way that won't break the balance. If you want, you can bind `sp-kill-sexp` to `C-k`. Personally, I like to have both versions and I bind `sp-kill-sexp` to `C-M-k`. Check the docs for `sp-kill-sexp`, it has *many* modes of operation.
+* SP doesn't bind `)` key to the "jump out of sexp" command, instead it just inserts the `)` into the buffer. Same for `]`, `}` etc. You can bind `sp-up-sexp` there if you want. Also read the description of this function for more info.  You can also customize the option `sp-autoskip-closing-pair` to force SP to jump out of the sexp if you insert the closing delimiter (this is enabled by default in strict mode).
+* The `C-k` command that kills the line really kills the line in SP. In paredit, it tries to kill the next balanced expression, or kill the line in a way that won't break the balance. If you want, you can bind `sp-kill-sexp` to `C-k`. Personally, I like to have both versions and I bind `sp-kill-sexp` to `C-M-k`. Check the docs for `sp-kill-sexp`, it has *many* modes of operation.  See also next section.
 
 Smartparens recognizes the pairs in comments and strings as well. If the point is outside a string or comment, these are ignored and skipped over. However, if point is inside string or comment the expressions there are recognized normally.
 
@@ -42,9 +42,9 @@ Work basically the same way, skipping over the delimiter to keep the structure b
 
 The function `sp-kill-hybrid-sexp` is a reimplementation of `paredit-kill`, so you can safely use that instead of `kill-line`. If `smartparens-strict-mode` is on, this is remapped automatically. Note however, that it also does other things (see the customization options)
 
-    paredit-forward-kill-word   =   sp-kill-symbol
+    paredit-forward-kill-word   =   sp-kill-word
 
-`sp-kill-symbol` kills the entire symbol, not the words. A word variant might be implemented later.
+There is also variant `sp-kill-symbol` that kills the entire symbol, not just the next word.
 
 Smartparens also implements `sp-copy-sexp` that does the same thing as `sp-kill-sexp` but without removing text from the buffer (that is, only copy to kill-ring).
 
@@ -57,7 +57,7 @@ Moves forward one sexp. Both functions call "up list" if at the end of the curre
 
     paredit-forward-down   =   sp-down-sexp
 
-`paredit-forward-down` can descend one level down in hierarchy, correctly handling strings. Smartparens currently doesn't handle descending into strings. Both can accept numeric argument to descend that many times. Smartparens accept additional raw prefix arguments `C-u` and `C-u C-u`, see the description. Paredit function throws an error if there is no expression to which it is possible to descend. Smartparens in this case jumps to the front of the current list, which is reasonable. After all, descending to "current" list means going to the front.
+`paredit-forward-down` can descend one level down in hierarchy, correctly handling strings.  Smartparens currently doesn't descend into strings unless `sp-navigate-consider-stringlike-sexp` is enabled in current major mode.  Both paredit and SP functions can accept numeric argument to descend that many times.  Smartparens accept additional raw prefix arguments `C-u` and `C-u C-u`, see the description.  Paredit function throws an error if there is no expression to which it is possible to descend.  Smartparens in this case jumps to the front of the current list, which is reasonable.  After all, descending to "current" list means going to the front.
 
     paredit-forward-up   =   sp-up-sexp
 
@@ -76,12 +76,20 @@ See [[navigation functions|Working with expressions]].
 
     paredit-wrap-round
 
-Wraps the next expression in additional pair of `()`. Smartparens doesn't have corresponding functions. You can instead enable wrapping for *any* pair you define using the `:bind` argument in `sp-local-pair` definition.
+Wraps the next expression in additional pair of `()`. Smartparens doesn't have corresponding interactive functions. You can instead enable wrapping for *any* pair you define using the `:wrap` argument in `sp-local-pair` definition, see [Adding pairs](https://github.com/Fuco1/smartparens/wiki/Pair-management#wiki-adding-pairs).
 
-    paredit-splice-sexp   =   sp-splice-sexp
-    paredit-splice-sexp-killing-backward   =   sp-splice-sexp-killing-backward
-    paredit-splice-sexp-killing-forward   =   sp-splice-sexp-killing-forward
-    paredit-raise-sexp   =   sp-raise-sexp
+There is also a non-interactive helper function you can use in your own code, or you can turn it into an interactive function, for example:
+
+    (lambda (&optional arg)
+      (interactive \"P\")
+      (sp-wrap-with-pair "["))
+
+Other depth-changing functions:
+
+    paredit-splice-sexp                  = sp-splice-sexp
+    paredit-splice-sexp-killing-backward = sp-splice-sexp-killing-backward
+    paredit-splice-sexp-killing-forward  = sp-splice-sexp-killing-forward
+    paredit-raise-sexp                   = sp-raise-sexp
 
 These functions work in principle the same, but the way the prefix arguments are handled is different. You can read the built-in docs to see the difference. `sp-raise-sexp` also provides some new functionality.
 
@@ -115,3 +123,11 @@ Same
     paredit-join-sexps   =   sp-join-sexp
 
 In basic variant works the same. SP version can accept numeric prefix to join that many expressions (if they are all of the same type).
+
+There's also:
+
+    sp-indent-defun
+    sp-newline
+    sp-comment
+
+that somewhat mirror similar paredit functions.  Read the built-in documentation for more info.
