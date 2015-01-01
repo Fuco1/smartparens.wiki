@@ -78,7 +78,7 @@ This can also be easily turned into a macro and bound to a key, for example `C-(
 
 ```scheme
 (fset 'my-wrap-with-paren "\C-](") ;; C-] is my binding for `sp-select-next-thing-exchange'
-(define-key sp-keymap (kbd "C-(") 'my-wrap-with-paren)
+(define-key smartparens-mode-map (kbd "C-(") 'my-wrap-with-paren)
 
 ;; or you can define it as a function. But then undoing the wrapping
 ;; pair with backspace doesn't work because this interactive command
@@ -88,7 +88,7 @@ This can also be easily turned into a macro and bound to a key, for example `C-(
   (interactive "p")
   (sp-select-next-thing-exchange arg)
   (execute-kbd-macro (kbd "(")))
-(define-key sp-keymap (kbd "C-(") 'my-wrap-with-paren)
+(define-key smartparens-mode-map (kbd "C-(") 'my-wrap-with-paren)
 ```
 
 Of course, if you wish to wrap more than one thing, you can simply prefix the selection command with a numeric argument: `C-2 C-] (` will select two things and wrap them with (. Or, in the case of `my-wrap-with-paren` function bound to `C-(` simply use `C-2 C-(`.

@@ -8,13 +8,13 @@
 
 Smartparens provides multitude of functions to navigate and manipulate balanced expressions (s-expressions, sexps).
 
-In the function lists, after each function in comment is the "recommended" binding, however, no function is bound by default. You should put these into `sp-keymap` so they would only be enabled in `smartparens-mode`. You can use:
+In the function lists, after each function in comment is the "recommended" binding, however, no function is bound by default. You should put these into `smartparens-mode-map` so they would only be enabled in `smartparens-mode`. You can use:
 
 ```scheme
-(define-key sp-keymap (kbd "your-key") 'function)
+(define-key smartparens-mode-map (kbd "your-key") 'function)
 ```
 
-to do the local binding. Note that this has to occur *after* `smartparens-mode` is loaded, otherwise the `sp-keymap` variable will be void. See the [[example configuration]] for the example of working code of how to set the bindings.
+to do the local binding. Note that this has to occur *after* `smartparens-mode` is loaded, otherwise the `smartparens-mode-map` variable will be void. See the [[example configuration]] for the example of working code of how to set the bindings.
 
 You can use the function `sp-use-paredit-bindings` to setup the key bindings to smartparens functions with key bindings of corresponding paredit functions. However, not all functions will get a key binding so if you wish to add the functions from smartparens that are *not* in paredit you have to bind them manually.
 
