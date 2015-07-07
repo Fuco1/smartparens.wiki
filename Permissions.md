@@ -250,6 +250,7 @@ Because it is very common to insert text inside a pair after this is inserted, s
 * sequence `||` means the same as above, but after all the instructions are executed, `indent-according-to-mode` is called here as well.
 * a square bracket block `[...]` inserts a special directive/command. Right now, these are supported:
     * `i` - call `indent-according-to-mode` at this point.
+    * `d#` - call `delete-char` with the specified number (`#` stands for an integer) as argument.
 * to insert special characters `|` or `[` put a backslash `\` before it. You don't need to escape `]`.
 * all other non-special chatacters are inserted literally.
 
