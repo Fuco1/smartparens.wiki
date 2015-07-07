@@ -44,9 +44,10 @@ By default, all the properties are inherited from the global definition if one e
 
 Each pair has with it associated a list of actions that it can perform. The supported actions are:
 
-* insert - autoinsert the closing pair when opening pair is typed.
-* wrap - wrap an active region with this pair if its opening delimiter is typed while region is active.
-* autoskip - if the point is before the closing delimiter and you start typing it, smartparens will skip over it in order to not create unbalanced expression. However, this is also controlled by various other settings, see `M-x customize-group RET smartparens RET`, and search for `autoskip`. Setting `autoskip` action will only tell smartparens it is *possible* (not necessary) to do the skipping. Therefore, to completely disable autoskip for a pair, you should remove this action.
+* insert - Autoinsert the closing pair when opening pair is typed.
+* wrap - Wrap an active region with this pair if its opening delimiter is typed while region is active.
+* autoskip - If the point is before the closing delimiter and you start typing it, smartparens will skip over it in order to not create unbalanced expression. However, this is also controlled by various other settings, see `M-x customize-group RET smartparens RET`, and search for `autoskip`. Setting `autoskip` action will only tell smartparens it is *possible* (not necessary) to do the skipping. Therefore, to completely disable autoskip for a pair, you should remove this action.
+* navigate - Enable this pair for navigation/highlight and strictness checks.
 
 All of these actions are enabled for each pair by default. If you want to only use pair for a subset of actions, you can specify the explicit actions set by using the keyword argument (just argument from now on) `:actions`:
 
