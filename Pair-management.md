@@ -37,7 +37,7 @@ You can add a binding for a "wrapping" action. Smartparens will then automatical
 You can also add a binding for "insert" action. This is done the exact same way as for wrapping, but the keyword is `:insert`. Calling this will simply insert the pair in the buffer. This is useful if you want to insert the pair with a modifier hotkey. To simply provide a shorter trigger you can type, you can specify a `:trigger` keyword.
 
 ```scheme
-(sp-local-pair 'LaTeX-mode "\\\\left(" "\\\\right)" :insert "C-b l" :trigger "\\\\l(")
+(sp-local-pair 'LaTeX-mode "\\left(" "\\right)" :insert "C-b l" :trigger "\\l(")
 ```
 
 This will make smartparens insert `\left(|\right)` when you type `\l(` or hit `C-b l` (where `|` is the point). Typing out the entire opening delimiter `\left(` will also work.
