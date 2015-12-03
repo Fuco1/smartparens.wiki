@@ -1,3 +1,5 @@
+> Autoescaping has been removed from smartparens, these features are no long present.
+
 1. [Escaping nested quotes inside empty strings](#escaping-nested-quotes-inside-empty-strings)
 2. [Escaping quotes when wrapping with a quote pair](#escaping-quotes-when-wrapping-with-a-quote-pair)
 3. [Escaping quotes before closing pair](#escaping-quotes-before-closing-pair)
