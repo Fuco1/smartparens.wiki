@@ -1,4 +1,4 @@
-> Autoescaping has been removed from smartparens, these features are no longer present.
+> Autoescaping has been removed from smartparens, these features are no longer present in versions newer than 1.6.3
 
 1. [Escaping nested quotes inside empty strings](#escaping-nested-quotes-inside-empty-strings)
 2. [Escaping quotes when wrapping with a quote pair](#escaping-quotes-when-wrapping-with-a-quote-pair)
