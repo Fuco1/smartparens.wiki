@@ -6,7 +6,7 @@
     3. [Are you paredit user?](#are-you-paredit-user?)
 4. [Are you an elisp developer?](#are-you-an-elisp-developer?)
 
-Welcome to the smartparens wiki! Here, you can find all the up-to-date documentation for spartparens package.
+Welcome to the smartparens wiki!
 
 You should read the [[important announcements]] about the latest releases of smartparens if you already are a user. This page includes latest developement and changes that might "break" backward compatibility.
 
@@ -22,10 +22,9 @@ These parts are notes about legacy features to provide context for old users whe
 Smartparens is minor mode for Emacs that *deals with parens pairs and tries to be smart about it*. It started as a unification effort to combine functionality of several existing packages in a single, compatible and extensible way to deal with parentheses, delimiters, tags and the like. Some of these packages include [autopair](https://github.com/capitaomorte/autopair), [textmate](http://code.google.com/p/emacs-textmate/), [wrap-region](https://github.com/rejeep/wrap-region), [electric-pair-mode](http://www.emacswiki.org/emacs/ElectricPair), [paredit](http://emacswiki.org/emacs/ParEdit) and others. With the basic features found in other packages it also brings many improvements as well as completely new features. Here's a highlight of some features, for a complete list and detailed documentation look in the [following section](#information-for-new-users).
 
 * support for pairs of any length (currently up to 10 characters), for example `"\{" "\}"` pair used in LaTeX to typeset literal braces in math mode. These are fully [[user definable and customizable|pair management]]. Pairs can have same or different strings for opening and closing part.
-* inteligent handling of closing pair. If user types `(`, `(|)` is inserted. If he then types `word)` the result is `(word)|` not `(word)|)`.
-* automatic deletion of complete pairs. With pair `("\{" "\}")`, `\{|\}` and backspace will remove both delimiters. `\{\}|` and backspace will remove the closing pair, and result in `\{|`. Hitting backspace again will remove the opening pair. You can also set it to skip over the pairs to keep the structure balanced instead by enabling `smartparens-strict-mode` (alla paredit).
+* intelligent handling of closing pairs. If user types `(`, `(|)` is inserted. If he then types `word)` the result is `(word)|` not `(word)|)`.
+* automatic deletion of complete pairs. With pair `("\{" "\}")`, `\{|\}` and backspace will remove both delimiters. `\{\}|` and backspace will remove the closing pair, and result in `\{|`. Hitting backspace again will remove the opening pair. You can also set it to skip over the pairs to keep the structure balanced instead by enabling `smartparens-strict-mode` (a la paredit).
 * wraps active region in defined pairs or special structured tag pairs for "tag-modes" (xml/html...). Different tags are supported, for example, languages that would use `{tag}` instead of `<tag>` or LaTeX's `\begin{} \end{}` pair. *Everything* is user definable as usual.
-* automatically escape strings if wrapped with another string. `this "string"` turns to `"this \"string\""` automaticaly.
 * [[Jumping around|Working with expressions]] the pairs (extending forward-sexp and similar functions to custom user pairs)
 * **Functions to [[manipulate|Working with expressions]] s-expressions, delete, wrap and unwrap, extend and contract...**
 
