@@ -8,8 +8,6 @@
 
 Welcome to the smartparens wiki!
 
-You should read the [[important announcements]] about the latest releases of smartparens if you already are a user. This page includes latest developement and changes that might "break" backward compatibility.
-
 Sometimes, parts of the pages on this wiki are quoted like this:
 
 > this is an information about a legacy feature
