@@ -1,5 +1,3 @@
-> **Note:** Prior to commit 167 a completely different management interface was used. If you run a legacy version of smartparens, we urge you to update to the most recent version. If for any reason you wish to continue using the old version, the old documentation is available [[here|Wrapping 167]].
-
 1. [Repeated wrapping](#repeated-wrapping)
 2. [Wrapping with tags](#wrapping-with-tags)
 
