@@ -1,15 +1,17 @@
-1. [What is this package about?](#what-is-this-package-about?)
-2. [Video presentation](#video-presentation)
-3. [Information for new users](#information-for-new-users)
-    1. [Are you casual emacs user?](#are-you-casual-emacs-user?)
-    2. [Are you experienced emacs user?](#are-you-experienced-emacs-user?)
-    3. [Are you paredit user?](#are-you-paredit-user?)
-4. [Are you an elisp developer?](#are-you-an-elisp-developer?)
+<!-- markdown-toc start - Don't edit this section. Run M-x markdown-toc-generate-toc again -->
+**Table of Contents**
 
-<a name="what-is-this-package-about?" />
+- [What is this package about?](#what-is-this-package-about)
+- [Video presentation](#video-presentation)
+- [Getting Started](#getting-started)
+    - [Migrating from paredit](#migrating-from-paredit)
+- [Are you an elisp developer?](#are-you-an-elisp-developer)
+
+<!-- markdown-toc end -->
+
 # What is this package about?
 
-Smartparens is minor mode for Emacs that *deals with parens pairs and tries to be smart about it*. It started as a unification effort to combine functionality of several existing packages in a single, compatible and extensible way to deal with parentheses, delimiters, tags and the like. Some of these packages include [autopair](https://github.com/capitaomorte/autopair), [textmate](http://code.google.com/p/emacs-textmate/), [wrap-region](https://github.com/rejeep/wrap-region), [electric-pair-mode](http://www.emacswiki.org/emacs/ElectricPair), [paredit](http://emacswiki.org/emacs/ParEdit) and others. With the basic features found in other packages it also brings many improvements as well as completely new features. Here's a highlight of some features, for a complete list and detailed documentation look in the [following section](#information-for-new-users).
+Smartparens is minor mode for Emacs that *deals with parens pairs and tries to be smart about it*. It started as a unification effort to combine functionality of several existing packages in a single, compatible and extensible way to deal with parentheses, delimiters, tags and the like. With the basic features found in other packages it also brings many improvements as well as completely new features. Here's a highlight of some features, for a complete list and detailed documentation look in Getting Started below.
 
 * support for pairs of any length (currently up to 10 characters), for example `"\{" "\}"` pair used in LaTeX to typeset literal braces in math mode. These are fully [[user definable and customizable|pair management]]. Pairs can have same or different strings for opening and closing part.
 * intelligent handling of closing pairs. If user types `(`, `(|)` is inserted. If he then types `word)` the result is `(word)|` not `(word)|)`.
@@ -20,27 +22,13 @@ Smartparens is minor mode for Emacs that *deals with parens pairs and tries to b
 
 Almost all features are fully customizable via `M-x customize-group smartparens`. You can turn many behaviours on or off to fit your workflow.
 
-<a name="video-presentation" />
 # Video presentation
 
 If you like watching screencasts better than reading documentation, there's also a [youtube presentation](http://www.youtube.com/watch?v=ykjRUr7FgoI&list=PLP6Xwp2WTft7rAMgVPOTI2OE_PQlKGPy7&feature=plpp_play_all). It's in 2 parts because youtube didn't allow me to upload it in one video. Switch to 480p! Note that this presentation only talks about features up to commit ~40, so many of the newer features are not covered (those will hopefully be covered in future video).
 
 **NEW:** Presentation number two [on navigation commands](http://www.youtube.com/watch?v=5pRxm0zXgas) is up!
 
-<a name="information-for-new-users" />
-# Information for new users
-
-Here, you can find an information about installation, all the features and example configurations.
-
-After you familiarize yourself with smartparens, make sure to read [[tips and tricks]] to get that extra 20% of coolness out of it ;)
-
-<a name="are-you-casual-emacs-user?" />
-### Are you casual emacs user?
-
-If so, you might want to check out the [[quick tour]] to get smartparens installed and operational in a few minutes. Actually, you might want to check it out anyway :)
-
-<a name="are-you-experienced-emacs-user?" />
-### Are you experienced emacs user?
+# Getting Started
 
 The process of installing smartparens is as simple as calling `package-install`. However, if you want to learn in detail what packages smartparens depend on and what settings it modifies in order to function, read the [[installation]] manual.
 
@@ -60,12 +48,12 @@ The [[quick tour]] lists the most basic use cases, while here follows a list of 
 * [[Example configuration]]. Author's current working smartparens configuration. See how the knowledge you've just obtained works in practice.
 * [[Default configuration]]. Smartparens ships with powerful default configuration. Chances are that you won't even need to configure anything at all! Look at the internals and see how is smartparens configured by default.
 
-<a name="are-you-paredit-user?" />
-### Are you paredit user?
+After you familiarize yourself with smartparens, make sure to read [[tips and tricks]] to get that extra 20% of coolness out of it ;)
+
+## Migrating from paredit
 
 Among other features, smartparens also replicate a lot of paredit functionality and extend it to arbitrary pairs and modes. It also provides many improvements like adding numeric or raw prefix arguments to modify the behaviour of these commands. Read the [[Paredit and smartparens]] article for comparsion of paredit and smartparens features.
 
-<a name="are-you-an-elisp-developer?" />
 # Are you an elisp developer?
 
 If you are, check out these articles about the internals of spartparens! There are many interesting functions you can use in your own code that deal with pairs and navigation.
