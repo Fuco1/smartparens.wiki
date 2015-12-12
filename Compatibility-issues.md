@@ -1,3 +1,5 @@
+> These issues have now been fixed.
+
 List of modes/packages with compatibility issues
 
 1. [sp-delete-selection-mode](#sp-delete-selection-mode)
