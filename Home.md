@@ -39,8 +39,6 @@ After you familiarize yourself with smartparens, make sure to read [[tips and tr
 
 If so, you might want to check out the [[quick tour]] to get smartparens installed and operational in a few minutes. Actually, you might want to check it out anyway :)
 
-You should also spend a minute and read about the [[compatibility issues]]. We try to code smartparens in a generic enough way to not to interfere with other packages, but sometimes clashes are unavoidable. If you happen to have "weird" problems, chances are you are using a package that is incompatible with smartparens. In that case, please report the issue on the [tracker](https://github.com/Fuco1/smartparens/issues) so we may (hopefully) fix it.
-
 <a name="are-you-experienced-emacs-user?" />
 ### Are you experienced emacs user?
 
