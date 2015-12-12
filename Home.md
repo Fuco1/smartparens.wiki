@@ -6,14 +6,6 @@
     3. [Are you paredit user?](#are-you-paredit-user?)
 4. [Are you an elisp developer?](#are-you-an-elisp-developer?)
 
-Welcome to the smartparens wiki!
-
-Sometimes, parts of the pages on this wiki are quoted like this:
-
-> this is an information about a legacy feature
-
-These parts are notes about legacy features to provide context for old users when a feature or configuration changes.
-
 <a name="what-is-this-package-about?" />
 # What is this package about?
 
