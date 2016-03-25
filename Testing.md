@@ -1,3 +1,18 @@
+<!-- markdown-toc start - Don't edit this section. Run M-x markdown-toc-generate-toc again -->
+**Table of Contents**
+
+- [How to run tests](#how-to-run-tests)
+- [New-style tests](#new-style-tests)
+    - [Types of tests](#types-of-tests)
+        - [Tests for internals](#tests-for-internals)
+        - [Tests for interactive commands](#tests-for-interactive-commands)
+        - [Tests for language features](#tests-for-language-features)
+    - [Helpers](#helpers)
+- [Old-style tests](#old-style-tests)
+- [Deprecated tests](#deprecated-tests)
+
+<!-- markdown-toc end -->
+
 As the smartparens project evolved, we've tried several testing strategies, from the initial "freestyle" tests through some formalization back to freestyle back to formalization (*sigh*).  I will describe the current practices and then add a few remarks about the "old style" suits which are still found (and run) in the repository (on the CI), but are discouraged to be added to.
 
 # How to run tests
