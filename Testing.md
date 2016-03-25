@@ -1,5 +1,31 @@
 As the smartparens project evolved, we've tried several testing strategies, from the initial "freestyle" tests through some formalization back to freestyle back to formalization (*sigh*).  I will describe the current practices and then add a few remarks about the "old style" suits which are still found (and run) in the repository (on the CI), but are discouraged to be added to.
 
+# How to run tests
+
+We use [ert-runner](https://github.com/rejeep/ert-runner.el) to run all test suites (old and new).
+
+To run all tests, run
+
+```
+$ make test
+```
+
+This ensures all dependencies are installed and tests are run in proper environment.
+
+If you have all the dependencies already installed (for example by calling `cask install` or from previous test runs), you can invoke `ert-runner` directly by calling
+
+```
+$ cask exec ert-runner
+```
+
+You can use the `-p` switch to only run specific subset of the tests (matched as regular expression), so
+
+```
+$ cask exec ert-runner -p python
+```
+
+will only run tests related to python.
+
 # New-style tests
 
 Tests are organized in the `test` directory.  Tests are added to an "appropriate" thematic test file.  When picking the right file, use these simple heuristics:
