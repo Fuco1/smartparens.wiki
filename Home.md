@@ -62,3 +62,7 @@ If you are, check out these articles about the internals of spartparens! There a
 * [[Hooks and advices smartparens modify]], this is mostly for the situations where you would modify pre/post command hooks and want to learn how smartparens modify them.
 
 And of course, if you write some cool plugin or extension for smartparens, or have an idea how to do it, contribute!
+
+# Contributing
+
+We love contributions.  It is most awesome if they come with tests.  Read about our [[testing|Testing]] infrastructure.
