@@ -6,6 +6,7 @@
 - [Getting Started](#getting-started)
     - [Migrating from paredit](#migrating-from-paredit)
 - [Are you an elisp developer?](#are-you-an-elisp-developer)
+- [Contributing](#contributing)
 
 <!-- markdown-toc end -->
 
