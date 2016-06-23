@@ -96,6 +96,17 @@ A special version `sp-test-with-temp-elisp-buffer` is provided which automatical
 
 You can add some simple wrappers for data-driven tests where it loops through the input/output pairs and calls some function, or just call the function manually from the `ert-deftest` as many times as you need.  If the helpers aren't absolutely needed, we recommend to avoid them.
 
+Here is an example `ert` test template (designed for `clojure-mode`):
+
+``` emacs-lisp
+(ert-deftest sp-test-somethingsomething-clojure ()
+  (sp-test-with-temp-buffer "initial buffer content, | is the initial point"
+      (clojure-mode)  ;; initform, could be a `progn'
+    (your-code-in-a-new-temp-clojure-buffer)
+    (optionally (insert "|") so you can test the resulting point)
+    (should (equal (buffer-string) "output | buffer"))))
+```
+
 # Old-style tests
 
 There are some remnants of the old system which can be characterized by lots of magic and abstractions.  With time it became clear that such an approach is not ideal for tests: it restricts too much and helps too little.  If you find any test which you don't understand right away, chances are you are looking at the "old-style" suites.
