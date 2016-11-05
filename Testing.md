@@ -22,7 +22,7 @@ We use [ert-runner](https://github.com/rejeep/ert-runner.el) to run all test sui
 To run all tests, run
 
 ```
-$ make test
+$ cask exec ert-runner
 ```
 
 This ensures all dependencies are installed and tests are run in proper environment.
