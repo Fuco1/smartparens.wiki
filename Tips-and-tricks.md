@@ -5,6 +5,8 @@
 5. [Use the type prefixes](#use-the-type-prefixes)
 6. [Use wrapping with tags to create shortcuts for common wrapping operations](#use-wrapping-with-tags-to-create-shortcuts-for-common-wrapping-operations)
 7. [Miscellaneous movement functions](#miscellaneous-movement-functions)
+8. [Binding smartparens functions with a Hydra](#binding-smartparens-functions-with-a-hydra)
+
 
 This page contains various tips and tricks on using smartparens. Most of the examples show just one or two functions, but the "trick" is usually as generic as possible. You are therefore advised to read the documentation of all functions.
 
@@ -198,3 +200,10 @@ The backward versions always do the same but in backward direction. Here's a sho
 * `sp-forward-symbol` - moves *after* the next symbol. Symbol is a chunk of text in the word or symbol constituent syntax class.
 * `sp-forward-whitespace` - skips any whitespace characters until hitting any non-whitespace character.
 * `sp-skip-forward-to-symbol` - Skips forward over whitespace, comments and string quotes until a word or symbol constituent syntax class character is hit. Note: when used interactively, both optional arguments are nil. This function also *does not* accept numeric prefix!
+
+<a name="binding-smartparens-functions-with-a-hydra" />
+# Binding smartparens functions with a Hydra
+
+With the [Hydra](https://github.com/abo-abo/hydra) package users can create "local command modes". You enter it with a prefix binding and then, while the hydra is active, you use the local keymap it provides.  This is useful with smartparens where you can enter a "local" smartparens map and then execute complex chains of smartparens invocations with just single-key bindings.
+
+The ever so awesome [lunaryorn](https://github.com/lunaryorn) created a nice one with a help popup and everything, you can find it in the [init.el](https://github.com/lunaryorn/.emacs.d/blob/master/init.el) under smartparens `use-package` declaration.
