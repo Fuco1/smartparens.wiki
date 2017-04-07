@@ -93,8 +93,8 @@ Instead of one mode, you can also specify a list to handle multiple modes at the
 
 Local pairs can be removed by calling `sp-local-pair` with optional keyword argument `:actions` with value `:rem`:
 
-```scheme
-(sp-local-pair LaTeX-mode "`" nil :actions :rem)
+```elisp
+(sp-local-pair 'LaTeX-mode "`" nil :actions :rem)
 ```
 
 **Important**: this only removes the pairs you have previously added using `sp-local-pair`. It does not remove/disable a global pair in the specified mode. If you want to disable some pair in specific modes, set its permissions accordingly.
