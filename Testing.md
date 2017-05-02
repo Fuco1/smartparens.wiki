@@ -115,6 +115,6 @@ Before you start writing your test read the previous section on "new-style" test
 
 # Deprecated tests
 
-We used `ecukes` for testing way back when smartparens was simpler, but writing the support code turned out to be more problems than the framework solved.  As the tests became unmaintainable we dropped them completely.  The suits are still in the repository as we still want to migrate all the tests present there to new test suites.  You are very welcome to help!
+We used `ecukes` for testing way back when smartparens was simpler, but writing the support code turned out to be more problems than the framework solved.  As the tests became unmaintainable we dropped them completely.
 
 We do not accept new ecukes test features anymore.
