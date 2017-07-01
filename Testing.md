@@ -7,6 +7,7 @@
         - [Tests for internals](#tests-for-internals)
         - [Tests for interactive commands](#tests-for-interactive-commands)
         - [Tests for language features](#tests-for-language-features)
+    - [Simulating "user typing"](#simulating-user-typing)
     - [Helpers](#helpers)
 - [Old-style tests](#old-style-tests)
 - [Deprecated tests](#deprecated-tests)
