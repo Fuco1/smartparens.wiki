@@ -80,6 +80,36 @@ Language setup and overriding of prefix arguments is also supported.  It is best
 
 Finer support for specific languages usually gets one test per feature.  If we change how `'` pair behaves in python, we add a test for each added/changed behaviour. Each test has a representative name (within reason) to help us located the error.
 
+## Simulating "user typing"
+
+To simulate typing by the user you can use `execute-kbd-macro` which takes a keyboard-event spec.  In short, if the argument is a string it is inserted as-is, so
+
+```elisp
+(execute-kbd-macro "Hello world")
+```
+
+will insert `Hello world` to the buffer.
+
+If you need to insert special characters such as `RET`, `SPC` or chords like `C-c q` and similar, use `kbd` and pass these as a string, so
+
+```elisp
+(execute-kbd-macro (kbd "hello C-b C-d"))
+```
+
+will first insert `hello`, then go back a character and deletes a character, leaving the buffer with `hell`.
+
+Beware as there are comple of gotchas.  First, you must specify the entire "event" in one call to `execute-kbd-macro`  if you are testing smartparens post-handlers or other features which trigger on keyboard events.  If you spread it to multiple calls things might not get picked up during the simulation as they would otherwise.
+
+Also, if you opt for using `kbd` be aware that all the literal spaces will be *removed* during the translation.  If you want to print a space you must insert the long form description ` SPC ` (that is, a literal space character, the text `SPC` and a literal space character), so
+
+```elisp
+(execute-kbd-macro (kbd "Hello SPC world"))
+```
+
+will insert `hello world` to the buffer.
+
+See this [issue](https://github.com/Fuco1/smartparens/pull/673#issuecomment-312456212) for more context.
+
 ## Helpers
 
 All tests are usually best written using the `sp-test-with-temp-buffer` helper method.  It takes two required arguments, `initial` which is a string to be inserted in a new temporary buffer, and `initform` which is a form executed before the text is inserted.  Then follow arbitrary forms.
