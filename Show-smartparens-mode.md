@@ -23,3 +23,11 @@ Smartparens uses the same default faces as `show-paren-mode`, but has them renam
     sp-show-pair-mismatch-face
 
 You can customize them using `M-x customize-group show-smartparens` or `M-x customize-face name-of-face`.
+
+In addition, smartparens has a third face which is used for the expression between matching pairs. This face is named:
+
+    sp-show-pair-match-content-face
+
+By default, `show-smartparens-mode` does not highlight the contained expression at all. Setting `sp-show-pair-match-content-face` to the same thing as `sp-show-pair-match-face` emulates setting `show-paren-style` to `expression` when using `show-paren-mode`.
+
+However, it may also be useful to use a different colour for the matching pairs and the contained expression. This is of course possible with `show-smartparens-mode` but not with regular `show-paren-mode`.
