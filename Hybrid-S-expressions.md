@@ -139,14 +139,4 @@ for (int i = 1; i < 10) {
              2);
 }
 return 0;
-
-  :=>
-
-for (int i = 1; i < 10) {
- |bar = i + 1;
-  int baz = (bar
-             /
-             2);
-  return 0;
-  }
 ```
