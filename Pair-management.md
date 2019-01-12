@@ -5,7 +5,6 @@
 
 **Note:** Starting with commit 167, a new pair management interface was implemented. If you are interested in the development process, you can read the discussion [here](https://github.com/Fuco1/smartparens/issues/31).
 
-<a name="adding-pairs" />
 # Adding pairs
 
 To define new pair, you use the `sp-pair` function. Example:
@@ -44,7 +43,6 @@ This will make smartparens insert `\left(|\right)` when you type `\l(` or hit `C
 
 It is generally better to add these bindings only to certain major modes where you wish you use this functionality instead of binding them globally to avoid hotkey clashes. See the section about [local pair definitions](#local-pair-definitions).
 
-<a name="removing-pairs" />
 # Removing pairs
 
 You can remove pairs by calling `sp-pair` using the optional key argument `:actions` with value `:rem`. This will also automatically delete any assigned [[permissions]]! This command is mostly only useful for debugging or removing built-in pairs.
@@ -55,7 +53,6 @@ You can remove pairs by calling `sp-pair` using the optional key argument `:acti
 (sp-pair "'" nil :actions :rem)
 ```
 
-<a name="default-pairs" />
 # Default pairs
 
 Since some pairs are so common that virtually every user would insert them, smartparens comes with a list of global default pairs. At the moment, this list includes:
@@ -76,7 +73,6 @@ Since some pairs are so common that virtually every user would insert them, smar
 
 > From commit 233 the default pair for \` is \`, not single tick '. The default configuration reflects this and adds `' pairing for emacs modes and latex modes.
 
-<a name="local-pair-definitions" />
 # Local pair definitions
 
 Sometimes, a globally defined pair is not appropriate for certain major modes. You can redefine globally defined pairs to have different definition in specific major modes. For example, globally defined pair \`\` is used in `markdown-mode` to insert inline code. However, `emacs-lisp-mode` uses \`' for links in comments and in `LaTeX-mode` this pair is used for quotes. Since they share the opening sequence (the "trigger"), it's impossible to have both defined globally at the same time. Therefore, it is desired to redefine this global pair to this new value locally.
