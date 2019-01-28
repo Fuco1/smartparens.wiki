@@ -30,7 +30,6 @@ You can bring out a **list of all commands** (interactive functions) by calling 
 
 For additional tips on how to use these functions in concord, read [[tips and tricks]].
 
-<a name="arguments-and-return-values" />
 # Arguments and return values
 
 Most of the provided functions can accept a numeric prefix argument in which case they do the thing that many times or instead of next expression they operate on arg-th expression. The forward versions also accept negative argument, in which case they behave just as the backward versions. In fact, backward versions just call forward ones with negative argument. This means you can also call the backward versions with negative argument, in which case they behave as forward versions. This is useful if you have bound only one of them to a key, then you can use `C--` prefix to turn it into "other direction" version.
@@ -49,7 +48,6 @@ For example, `(sp-next-sexp 2)` would return the information about 2nd next expr
 
 > Before the redesign of `sp-get-sexp` family of functions, the return format was a simple 4-tuple `(beg-of-expr end-of-expr opening-pair closing-pair)`. If you use this in your own code, you should adapt it to the new version using `sp-get` macro to access all the sexp properties.
 
-<a name="special-prefix-commands" />
 # Special prefix commands
 
 In addition to the built-in emacs `universal-argument`, `digit-argument` and `negative-argument` (commonly bound to `C-u`, `C-<number>` and `C--`), smartparens provide additional prefix arguments of its own. These are used to further modify the behaviour of the smartparens commands. Currently, these prefix commands are available:
@@ -72,7 +70,6 @@ Here's a quick summary of what these commands do:
 
 See [tips and tricks](https://github.com/Fuco1/smartparens/wiki/Tips-and-tricks#wiki-use-the-type-prefixes) for some concrete example usage.
 
-<a name="decorators" />
 # Decorators
 
 Sometimes it is useful to restrict the navigation and manipulation functions (listed below) to specific pairs or object types. For example, in a `C++` file it is very useful to have a version of `sp-down-sexp` that only operates on the `{ }` pair, so you can quickly navigate the code blocks. Imagine the following example (taken from [issue #209](https://github.com/Fuco1/smartparens/issues/209))
@@ -108,7 +105,6 @@ In the following sections we explain each of these decorators.
 
 To see more examples and for a related discussion, you can also read the [issue #209](https://github.com/Fuco1/smartparens/issues/209) in the bug tracker.
 
-<a name="restrict-functions-to-specific-pairs" />
 ## Restrict functions to specific pairs
 
 The function `sp-restrict-to-pairs` (and its interactive sibling `sp-restrict-to-pairs-interactive`) restrict a function to specific subset of defined pairs.
@@ -135,7 +131,6 @@ Then calling `M-{` would descend one level deeper in the `{ }` hierarchy.
 
 This function support multiple pairs restrictions as well.
 
-<a name="restrict-functions-to-specific-objects" />
 ## Restrict functions to specific objects
 
 We can restrict functions to specific object types (or more generally, to functions with a [prefix](#special-prefix-commands) applied automatically). To do this, we use the function `sp-restrict-to-object`. Its first argument is the name of the prefix (therefore it must be a quoted symbol!) and the second argument the name of the function.
@@ -164,7 +159,6 @@ As explained above, the restriction functions can be composed. To restrict a fun
 
 This function will only operate on `{ }` pair and no other pair or object type (in particular it will skip over symbols or strings).
 
-<a name="navigation-functions" />
 # Navigation functions
 
 List of navigation functions:
@@ -211,7 +205,6 @@ Here's a quick summary for each navigation function. For the complete info consu
 * `sp-end-of-next-sexp` - Jump to the end of the next sexp on the same depth.
 * `sp-end-of-previous-sexp` - Jump to the end of the previous sexp on the same depth.
 
-<a name="manipulation-functions" />
 # Manipulation functions
 
 Some functions, especially slurp/barf functions are inspired by [paredit](http://emacswiki.org/emacs/ParEdit) package and work roughly the same. However, they can accept *optional prefix arguments* to modify their behaviour.
