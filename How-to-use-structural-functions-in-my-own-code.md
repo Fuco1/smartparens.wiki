@@ -4,7 +4,6 @@
 
 It is very simple to use smartparens internal functions in your own code. If you ever have a need to search the buffer for balanced expressions, this is the way to do it!
 
-<a name="getting-things" />
 # Getting things
 
 There are four functions that return what we call a "thing", either a symbol, string or a balanced expression. The returned thing is simply the first one encountered when searching forward. These are:
@@ -67,7 +66,6 @@ You can query for lots of information about the expression using the `sp-get` ma
 * `:prefix` - expression prefix
 * `:prefix-l` - expression prefix length
 
-<a name="getting-context" />
 # Getting context
 
 There are also functions that operate on context around the point:
@@ -103,7 +101,6 @@ would return:
 
 You can then traverse the list and use `sp-get` macro to retrieve information about each item.
 
-<a name="example-funciton" />
 # Example funciton
 
 Here's an example function that unwraps a latex command.
