@@ -14,7 +14,6 @@ The key-bindings present here are accoding to my [[configuration|example configu
 
 In all the following examples `|` represent the point.
 
-<a name="use-the-infinity-argument" />
 # Use the infinity argument
 
 Some functions besides accepting only the numeric argument also accept "raw" argument `C-u`, which is interpreted as "infinity". This means, that they will repeat the action for as long as it makes sense. You can read about the precise meaning in the built-in documentation, here are some usefull cases I often use during editing:
@@ -52,7 +51,6 @@ Or, you realize that after you wrote the "then" form you want to swap the "branc
   )
 ```
 
-<a name="use-the-self-argument" />
 # Use the self argument
 
 Besides the infinity argument and standard numeric prefix, some functions also accept "self" argument `C-u C-u`, which makes the function operate on the current enclosing expression. So for example `C-u C-u C-M-k` will kill the list point is in.
@@ -71,7 +69,6 @@ Another useful use is to jump to beginning or end of the list. You can do this w
 
 **Note:** from commit 181 smartparens provides function abbreviations for these operations: `sp-beginning-of-sexp` and `sp-end-of-sexp`.
 
-<a name="use-sp-select-next-thing-with-wrapping" />
 # Use sp-select-next-thing with wrapping
 
 The function family `sp-select-next-thing` is exceptionally handy in combination with wrapping. If you wish to wrap the next expression in a pair of parens, you can simply select it using `sp-select-next-thing-exchange` and hit `(` key.
@@ -97,7 +94,6 @@ Of course, if you wish to wrap more than one thing, you can simply prefix the se
 
 From commit 250, smartparens can generate these functions automatically if you provide a `:bind <keybinding>` argument in the `sp-pair` or `sp-local-pair` definition. See [[Pair management]] for more information.
 
-<a name="use-the-splicing-functions" />
 # Use the splicing functions
 
 Often, I have a form where I sum things, only to realize I don't want to add anything and to simply have the first argument as a value. To turn `(+ |(stuff) 10 14)` into `|(stuff)`, I simply hit `C-S-<backspace>` which calls `sp-splice-sexp-killing-around`. That means kill everything except the next (arg) expression(s) and also unwrap the current list. Handy! The `killing-forward` and `killing-backward` methods work similarly, but kill everything from point to the end or beginning of the list. Thus:
@@ -112,7 +108,6 @@ Often, I have a form where I sum things, only to realize I don't want to add any
   (FOREVER)
 ```
 
-<a name="use-the-type-prefixes" />
 # Use the type prefixes
 
 This feature is similar to what `vim` calls "text objects". Instead of operating on all "things" as smartparens sees them, you can specifically select one type of things that the next command will recognize. Currently, three types of objects are supported: symbols, paired expressions and SGML tags.
@@ -156,7 +151,6 @@ Here are some examples of possible use. The | symbol will represent the point. R
 
 You can see that these commands can be really powerful and precise. If you come up with some clever use, please let me know, I'll add it here ;)
 
-<a name="use-wrapping-with-tags-to-create-shortcuts-for-common-wrapping-operations" />
 # Use wrapping with tags to create shortcuts for common wrapping operations
 
 Instead of wrapping with "regular" tags, like html `<span></span>` pairs, you can also simply wrap the region with predefined text for opening and closing part. This is handy to wrap blocks of code in "code highlight" syntax in markdown. Just select the region and hit `s`:
@@ -179,7 +173,6 @@ You can even add shortcuts for common tags you insert in html or xml. Instead of
 (sp-local-tag 'html-mode "b" "<span class=\"bold\">" "</span>")
 ```
 
-<a name="miscellaneous-movement-functions" />
 # Miscellaneous movement functions
 
 In addition to the [[standard navigation functions|working with expressions]], smartparens define few useful functions that are used mostly internally, but also have a "command" interface. Here's the list:
@@ -201,7 +194,6 @@ The backward versions always do the same but in backward direction. Here's a sho
 * `sp-forward-whitespace` - skips any whitespace characters until hitting any non-whitespace character.
 * `sp-skip-forward-to-symbol` - Skips forward over whitespace, comments and string quotes until a word or symbol constituent syntax class character is hit. Note: when used interactively, both optional arguments are nil. This function also *does not* accept numeric prefix!
 
-<a name="binding-smartparens-functions-with-a-hydra" />
 # Binding smartparens functions with a Hydra
 
 With the [Hydra](https://github.com/abo-abo/hydra) package users can create "local command modes". You enter it with a prefix binding and then, while the hydra is active, you use the local keymap it provides.  This is useful with smartparens where you can enter a "local" smartparens map and then execute complex chains of smartparens invocations with just single-key bindings.
