@@ -11,7 +11,6 @@ If `sp-autodelete-wrap` is `t` (by default on) the most recent wrap can be remov
 
 You can use functions `sp-select-next-thing` and `sp-select-previous-thing` to activate a region around next or previous expression for convenient wrapping. Read [tips and tricks](Tips-and-tricks#wiki-use-sp-select-next-thing-with-wrapping) for more suggestions.
 
-<a name="repeated-wrapping" />
 # Repeated wrapping
 
 After wrapping a region and immediately afterward inserting another *basic* pair (that is, defined by `sp-pair`), it is often desired to apply this pair as another wrap around the just wrapped region. Imagine, in LaTeX mode, wrapping "word" with quotes to produce <code>\`word'</code>. Now, hitting another back-tick should produce double-quoted word <code>\`\`word''</code>. The same can apply to `markdown-mode` and \* character to mark italics/bold text.
@@ -20,7 +19,6 @@ You can set variable `sp-wrap-repeat-last` to "No repeat", "Repeat only if same"
 
 Note that this behaviour is only active if you *type in* the pair immediately after the wrapping without invoking any additional command, such as backspace or navigation command. However, since this is mostly intended for single character pairs, this does not impose any real limitation.
 
-<a name="wrapping-with-tags" />
 # Wrapping with tags
 
 Wrapping with more structured tags is also supported. For example, in `html-mode` you might want to automatically wrap a region `some code` and change it into `<span class="code">some code</span>`. For this purpose, you can define tag pairs. These allow you to enter special tag wrapping insertion mode, where you can enter arbitrary text. It also automatically mirror the opening tag text into the closing tag. Furthermore, the closing tag can be automatically transformed with any function to a different string. For example, the opening tag's content `span class="code"` can be transformed to just `span`.
