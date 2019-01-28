@@ -13,7 +13,6 @@ All the smartparens functions work with all the user-defined pairs too, not just
 
 Only the commands bound by default in paredit are listed. There are some other commands not bound that also have SP counterparts. You can find the complete list of SP commands in [[working with expressions]]. If I didn't miss anything, all the unlisted paredit functions are replicated and enhanced much in the same spirit (accept numeric arguments, special arguments, type objects etc.)
 
-<a name="random-differences" />
 # Random differences
 
 By default smartparens is much less strict about the "balancedness" of the buffer and it usually allows you to delete whatever you please. However, there are settings (like `smartparens-strict-mode`) you can use to have it behave more like paredit.
@@ -24,7 +23,6 @@ By default smartparens is much less strict about the "balancedness" of the buffe
 
 Smartparens recognizes the pairs in comments and strings as well. If the point is outside a string or comment, these are ignored and skipped over. However, if point is inside string or comment the expressions there are recognized normally.
 
-<a name="killing" />
 # Killing
 
 This was mostly mentioned in the section above, but for completeness here's the list:
@@ -45,7 +43,6 @@ There is also variant `sp-kill-symbol` that kills the entire symbol, not just th
 
 Smartparens also implements `sp-copy-sexp` that does the same thing as `sp-kill-sexp` but without removing text from the buffer (that is, only copy to kill-ring).
 
-<a name="movement-and-navigation" />
 # Movement and navigation
 
     paredit-forward   =   sp-forward-sexp
@@ -68,7 +65,6 @@ Functions without paredit counterpart:
 See [[navigation functions|Working with expressions]].
 
 
-<a name="depth-changing-commands" />
 # Depth changing commands
 
     paredit-wrap-round
@@ -90,7 +86,6 @@ Other depth-changing functions:
 
 These functions work in principle the same, but the way the prefix arguments are handled is different. You can read the built-in docs to see the difference. `sp-raise-sexp` also provides some new functionality.
 
-<a name="barfage-and-slurpage" />
 # Barfage and slurpage
 
     paredit-forward-slurp-sexp   =   sp-forward-slurp-sexp
@@ -110,7 +105,6 @@ Smartparens also implements useful variants of these:
 
 See [[working with expressions]].
 
-<a name="misc" />
 # Misc
 
     paredit-split-sexp   =   sp-split-sexp
