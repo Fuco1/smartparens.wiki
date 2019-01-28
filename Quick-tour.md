@@ -5,7 +5,6 @@
 
 Here are the basic instructions to get smartparens working.
 
-<a name="installation" />
 # Installation
 
 If you don't have emacs 24, or don't have `package.el` installed, or you want to install smartparens manually, read the [[installation manual|installation]]. Otherwise proceed on with this section.
@@ -39,7 +38,6 @@ You should also make sure that you disable other similar packages while using sm
 (load "init-smartparens")
 ```
 
-<a name="configuration" />
 # Configuration
 
 Smartparens comes with sensible [[default configuration]], so most of the time you will only be adding new features and not configuring something that should already be done for you.  This default configuration is however optional and you have to explicitly load it by calling `(require 'smartparens-config)` somewhere in your initialization file.  See the link above for more information on default configuration.
@@ -48,7 +46,6 @@ You should get familiar with the customize facility in emacs. Many switches and 
 
 To add aditional pairs, change permissions and add your own custom functions, you can check the [[example configuration]]. From there you can copy and modify the parts that interest you.
 
-<a name="usage" />
 # Usage
 
 The first basic feature is autopairing of "pairable" characters like `(` `[` `{` `"` etc. When you type some of those, the closing pair is simply inserted for you and the point is placed in between them. You can [[add new pairs|Pair management]] specific to major modes you use.
@@ -59,7 +56,6 @@ Lastly, smartparens expand the default navigation facilities of `next-sexp`, `up
 
 To see the more common features in action, you can also watch this [youtube presentation](http://www.youtube.com/watch?v=ykjRUr7FgoI&list=PLP6Xwp2WTft7rAMgVPOTI2OE_PQlKGPy7&feature=plpp_play_all).
 
-<a name="conclusion" />
 # Conclusion
 
 Smartparens make your life with pairs easier often without you even realizing it. After you get familiar with this package, have a look at the [advanced articles](home#wiki-are-you-experienced-emacs-user?) about all the additional features smartparens provide. There's also a collection of [[tips and tricks]] from the users that will make you appreciate SP even more :)
