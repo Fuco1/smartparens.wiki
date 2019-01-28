@@ -12,7 +12,6 @@ Each pair has opening and closing delimiter and a number of additional "list pro
 
 There are additional properties you can set that are not handled by this system. See `M-x customize-group smartparens` for available options. This mostly includes enabling and disabling various heuristics to handle special cases.
 
-<a name="list-property-inheritance" />
 # List property inheritance
 
 **Note:** if this section is not clear, consider looking at the "Actions" or "Filters" sections first to familiarize yourself with the concept of list properties.
@@ -39,7 +38,6 @@ Therefore, if you first add a global filter and then wish to remove it locally i
 
 By default, all the properties are inherited from the global definition if one exist.
 
-<a name="actions" />
 # Actions
 
 Each pair has with it associated a list of actions that it can perform. The supported actions are:
@@ -69,7 +67,6 @@ To disable some action only in a specific major mode, you add the local property
 
 You can specify the action lists (together with all other properties) in the same call with which you define the pair. This radically cuts down on the number of functions you need to call to completely define a new pair (in the old system, there were 15 specific functions for setting permissions!).
 
-<a name="filters" />
 # Filters
 
 > Note: these filters are used instead of the old sp-add/remove-ban/allow-...-[in-code/string] functions
@@ -137,7 +134,6 @@ predicate is only tested on \"insert\" action."
       (looking-back "\\sw\\|\\s_"))))
 ```
 
-<a name="delayed-insertion" />
 # Delayed insertion
 
 When using pairs not made of punctuation but of words, such as Ruby's `def` and `end` pair, we usually don't want to expand `def` in `indefinable`. To solve this issue, we can setup a "delayed insertion". This will tell smartparens to wait and not insert the closing pair right away, but see what the next action might be. Usually, when it is a `SPC` or `RET` character, we want to pair, otherwise we don't.
@@ -158,7 +154,6 @@ The predicates on `:unless` list are still considered and if they fail the delay
 
 Make sure to also read the built-in function documentation for `sp-pair` inside emacs by invoking `C-h f sp-pair RET`.
 
-<a name="pre-and-post-action-hooks" />
 # Pre and post action hooks
 
 Each pair has with it associated two lists of functions that are executed before and after an action is performed with this pair. These lists are:
@@ -242,7 +237,6 @@ Finally, an example of a special delayed action form. This will run the `my-crea
 
 Of course, you can perform tasks of any complexity in these hooks, but it's a good idea to keep them as simple as possible so the "editing flow" won't be disrupted (e.g.: connecting to wikipedia and fetching 100 pages in a post-handler is *not* a good idea :)).
 
-<a name="insertion-specification" />
 ## Insertion specification
 
 Because it is very common to insert text inside a pair after this is inserted, smartparens provides a simple specification "language" you can use to make this process easier.  Let us first define the language in a semi-formal way, then we will list some examples.
@@ -298,7 +292,6 @@ Here are some examples replicating some of the above handlers that use function 
 ;; so that typing `(' results into `( | )', where | is the point.
 ```
 
-<a name="hooks-for-wrapping-actions" />
 ## Hooks for wrapping actions
 
 Due to the nature of the wrapping action, the pre-handlers are **NOT** executed for this action. If you wish to query for information about the last wrap in the post handler, you can use the `sp-last-wrapped-region` variable to do so.
