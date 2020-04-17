@@ -57,7 +57,7 @@ Among other features, smartparens also replicate a lot of paredit functionality 
 
 # Are you an elisp developer?
 
-If you are, check out these articles about the internals of spartparens! There are many interesting functions you can use in your own code that deal with pairs and navigation.
+If you are, check out these articles about the internals of smartparens! There are many interesting functions you can use in your own code that deal with pairs and navigation.
 
 * [[How to use structural functions in my own code]]. Create powerful functions that operate on pair delimited structures.
 * [[Hooks and advices smartparens modify]], this is mostly for the situations where you would modify pre/post command hooks and want to learn how smartparens modify them.
