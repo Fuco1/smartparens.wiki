@@ -22,7 +22,7 @@ All of them accept an optional argument `back`. With `back` non-nil the function
 
 `sp-get-sexp` returns the first balanced expression it encounters, skipping symbols and strings to get there. Right now, only expressions where the opening and closing delimiter is different are supported. This function also consider SGML tags and other special kinds of balanced expressions. If you want to search for just a specific type of a balanced expression, use the specialized functions.
 
-For example, in the foolowing text the call to `sp-get-sexp` would return information about the `(gravida vitae)` expression:
+For example, in the following text the call to `sp-get-sexp` would return information about the `(gravida vitae)` expression:
 
 ```scheme
 |Lorem ipsum dolor sit amet, consectetuer adipiscing
