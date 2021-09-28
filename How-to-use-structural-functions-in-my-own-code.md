@@ -101,7 +101,7 @@ would return:
 
 You can then traverse the list and use `sp-get` macro to retrieve information about each item.
 
-# Example funciton
+# Example function
 
 Here's an example function that unwraps a latex command.
 
