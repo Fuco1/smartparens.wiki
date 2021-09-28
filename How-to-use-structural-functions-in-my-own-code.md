@@ -18,7 +18,7 @@ sp-get-thing (&optional back)
 sp-get-whitespace () ;; special, return the whitespace around point.
 ```
 
-All of them accept an optional argument `back`. When set to `t` the function will search for the thing in backward direction. None of these functions move the point or change the buffer in any way.
+All of them accept an optional argument `back`. With `back` non-nil the function will search for the thing in backward direction. None of these functions move the point or change the buffer in any way.
 
 `sp-get-sexp` returns the first balanced expression it encounters, skipping symbols and strings to get there. Right now, only expressions where the opening and closing delimiter is different are supported. This function also consider SGML tags and other special kinds of balanced expressions. If you want to search for just a specific type of a balanced expression, use the specialized functions.
 
