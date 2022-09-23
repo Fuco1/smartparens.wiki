@@ -1,6 +1,6 @@
 `show-smartparens-mode` provides functionality similar to `show-paren-mode`, but works for all the user-defined pairs which are recognized by `sp-get-sexp`.
 
-It is available as a globalized minor mode and is allowed in all modes where `smartparens-mode` is allowed, that is any mode which is not on the `sp-ignore-mode-list`.
+It is available as a globalized minor mode and is allowed in all modes where `smartparens-mode` is allowed, that is any mode which is not on the `sp-ignore-modes-list`.
 
 You can turn it on with:
 
