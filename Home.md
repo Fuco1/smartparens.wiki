@@ -48,6 +48,7 @@ The [[quick tour]] lists the most basic use cases, while here follows a list of 
 
 * [[Example configuration]]. Author's current working smartparens configuration. See how the knowledge you've just obtained works in practice.
 * [[Default configuration]]. Smartparens ships with powerful default configuration. Chances are that you won't even need to configure anything at all! Look at the internals and see how is smartparens configured by default.
+* Check out how to [[configure smartparens to play nice with some major modes|Configuration for specific major modes]]  which include their own autocompletion functionality 
 
 After you familiarize yourself with smartparens, make sure to read [[tips and tricks]] to get that extra 20% of coolness out of it ;)
 
